@@ -1,6 +1,13 @@
 # WWTP-SimBench
 
-Run three reference models and evaluate Python programs submitted by language models on 36 wastewater tasks from 32 papers. The repository contains the task definitions and fixed data splits. Each run generates its own predictions and scores.
+WWTP-SimBench evaluates large language models on 36 wastewater treatment prediction tasks drawn from 32 studies. The repository includes task definitions, fixed data splits and three baseline models. Each run generates predictions and scores for the submitted Python programs.
+
+<details>
+<summary>中文简介</summary>
+
+WWTP-SimBench 汇集了 32 篇论文中的 36 个污水处理预测任务，用于评估大语言模型在污水处理过程模拟中的表现。 仓库提供任务说明、固定的数据集划分和三种基线模型。每次运行都会为提交的 Python 程序生成预测结果和评分。
+
+</details>
 
 ## Run the baselines
 
