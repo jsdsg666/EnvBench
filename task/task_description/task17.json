@@ -1,0 +1,83 @@
+{
+  "task": "Simulate the volumetric nitrogen removal rate in an upflow anaerobic sludge blanket system using influent and effluent water quality, nitrogen loading, and operating conditions.",
+  "plant_description": {
+    "name": "Upflow anaerobic sludge blanket system for nitrogen removal (UASB)",
+    "location": "no",
+    "influent_source": "Nitrogen-containing wastewater reported in multiple studies",
+    "design_capacity": "no",
+    "daily_flow": "no",
+    "hrt": "The HRT column gives the hydraulic retention time for each record.",
+    "process_flow": {
+      "flow1": "Influent",
+      "flow2": "Upflow anaerobic sludge blanket system for nitrogen removal",
+      "flow3": "Effluent"
+    }
+  },
+  "paper_model": "The benchmark uses the AdaBoost regressor evaluated separately in Table 1 of the study. Following Section 2.4, it runs a grid search with fivefold cross-validation on the non-test set. The authors did not report the full search space, so the reproduction considers 50 or 100 trees with maximum depths of 3, 6, or 9. Figure 6 includes concurrent effluent concentrations of ammonium nitrogen, nitrite nitrogen, and nitrate nitrogen.",
+  "paper_r2": 0.977,
+  "dataset": {
+    "nontest": {
+      "sample_count": 785,
+      "path": "./task/dataset/task17/nontest.csv"
+    },
+    "test": {
+      "sample_count": 337,
+      "path": "./task/dataset/task17/test.csv"
+    },
+    "note": "The UASB data block in Supplementary Material S2 contains 1,122 records from 9 studies by Wang et al. (2016), Jia et al. (2021), Peng et al. (2022), Ya et al. (2023), Peng et al. (2025), Ma et al. (2024), Cao et al. (2016), Song et al. (2017), and Gao et al. (2023). Sampling intervals vary. The suffix of row_id is the Excel row number. Do not use row_id as a predictor. The nitrogen mass balance links concurrent effluent nitrogen concentrations to the nitrogen removal rate (NRR). This task estimates NRR retrospectively and cannot be interpreted as a forecast."
+  },
+  "feature": [
+    {
+      "name": "NH4_inf",
+      "meaning": "Influent ammonium nitrogen concentration",
+      "unit": "mg N/L"
+    },
+    {
+      "name": "NO2_inf",
+      "meaning": "Influent nitrite nitrogen concentration",
+      "unit": "mg N/L"
+    },
+    {
+      "name": "NH4_eff",
+      "meaning": "Concurrent effluent ammonium nitrogen concentration",
+      "unit": "mg N/L"
+    },
+    {
+      "name": "NO2_eff",
+      "meaning": "Concurrent effluent nitrite nitrogen concentration",
+      "unit": "mg N/L"
+    },
+    {
+      "name": "NO3_eff",
+      "meaning": "Concurrent effluent nitrate nitrogen concentration",
+      "unit": "mg N/L"
+    },
+    {
+      "name": "HRT",
+      "meaning": "Hydraulic retention time",
+      "unit": "h"
+    },
+    {
+      "name": "Temperature",
+      "meaning": "Reactor temperature",
+      "unit": "°C"
+    },
+    {
+      "name": "NLR",
+      "meaning": "Nitrogen loading rate",
+      "unit": "kg N/(m³·d)"
+    }
+  ],
+  "label": {
+    "name": "NRR",
+    "meaning": "Mass of nitrogen removed per unit reactor volume per day",
+    "unit": "kg N/(m³·d)"
+  },
+  "source": {
+    "doi": "10.3390/microorganisms13122795",
+    "title": "A Comprehensive Analysis of Microbial Community and Nitrogen Removal Rate Predictions in Three Anammox Systems",
+    "year": 2025,
+    "code_web": null,
+    "data_web": "https://mdpi-res.com/d_attachment/microorganisms/microorganisms-13-02795/article_deploy/microorganisms-13-02795-s001.zip"
+  }
+}

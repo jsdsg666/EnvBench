@@ -1,0 +1,83 @@
+{
+  "task": "Predict effluent chemical oxygen demand from influent flow and water quality, dissolved oxygen concentrations in the anoxic and aerobic zones, and mixed liquor suspended solids concentration.",
+  "plant_description": {
+    "name": "ErWu Wastewater Treatment Plant (EW)",
+    "location": "Ziyang, Sichuan Province, China",
+    "influent_source": "Municipal wastewater",
+    "design_capacity": "20000 m³/d",
+    "daily_flow": "no",
+    "hrt": "no",
+    "process_flow": {
+      "flow1": "Municipal wastewater inlet",
+      "flow2": "Anaerobic, anoxic, and aerobic biological treatment",
+      "flow3": "Treatment unit outlet"
+    }
+  },
+  "paper_model": "The reference model for EW is the single-plant decision tree regressor from Model 1 in the paper. It uses a maximum depth of 6 and all 8 inputs from the supplementary EW table. The paper also compares models trained on small samples and models that transfer knowledge across plants.",
+  "paper_r2": 0.51,
+  "dataset": {
+    "nontest": {
+      "sample_count": 3520,
+      "path": "./task/dataset/task34/nontest.csv"
+    },
+    "test": {
+      "sample_count": 881,
+      "path": "./task/dataset/task34/test.csv"
+    },
+    "note": "The erwu_1103 worksheet in the authors' supplementary file mmc4.xlsx contains 4,401 rows. The flow unit is unspecified. The row_id field gives the Excel row number. The 8 inputs follow the single-plant model. Observations from the TD plant and observations for other targets are excluded."
+  },
+  "feature": [
+    {
+      "name": "flow",
+      "meaning": "Influent flow rate",
+      "unit": "Not specified in the source table"
+    },
+    {
+      "name": "ph_in",
+      "meaning": "Influent pH",
+      "unit": "1"
+    },
+    {
+      "name": "nh3_in",
+      "meaning": "Influent ammonia nitrogen concentration",
+      "unit": "mg/L"
+    },
+    {
+      "name": "tp_in",
+      "meaning": "Influent total phosphorus concentration",
+      "unit": "mg/L"
+    },
+    {
+      "name": "cod_in",
+      "meaning": "Influent chemical oxygen demand",
+      "unit": "mg/L"
+    },
+    {
+      "name": "do_anoxic",
+      "meaning": "Dissolved oxygen concentration in the anoxic zone",
+      "unit": "mg/L"
+    },
+    {
+      "name": "do_aerobic",
+      "meaning": "Dissolved oxygen concentration in the aerobic zone",
+      "unit": "mg/L"
+    },
+    {
+      "name": "mlss",
+      "meaning": "Mixed liquor suspended solids concentration",
+      "unit": "mg/L"
+    }
+  ],
+  "label": {
+    "name": "cod_eff",
+    "meaning": "Effluent chemical oxygen demand",
+    "unit": "mg/L"
+  },
+  "source": {
+    "doi": "10.1016/j.bej.2023.108807",
+    "title": "Construction and application of effluent quality prediction model with insufficient data based on transfer learning algorithm in wastewater treatment plants",
+    "year": 2023,
+    "code_web": null,
+    "data_web": "https://ars.els-cdn.com/content/image/1-s2.0-S1369703X23000025-mmc4.xlsx"
+  }
+}

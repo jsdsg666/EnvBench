@@ -1,0 +1,234 @@
+{
+  "task1": {
+    "scope": "plant",
+    "evidence": "Table S9a gives the model parameters. https://ars.els-cdn.com/content/image/1-s2.0-S030147972601741X-mmc1.docx",
+    "split": "Following Table S7, fit on all earlier years and test on 2006, 2007 and 2008 in turn. The equally weighted mean of the three annual R² values is the paper reference (paper_r2 = 0.449).",
+    "protocol": "rolling_year"
+  },
+  "task2": {
+    "evidence": "PLOS ONE, Section 3.2, Table 3 reports XGBoost R² = 0.8131 for EQI on 34 test records. Section 2.5 and Table 2 specify fivefold cross-validation with negative mean squared error and a hyperparameter grid. Data come from Figshare file 53166503, date.xlsx, Sheet1.",
+    "scope": "plant"
+  },
+  "task3": {
+    "evidence": "Figure 5a reports XGBoost R² = 0.92 for testing and 0.97 for training on total iron removal. Table S5 confirms 0.92 for TFe, dataset C, XGB_1. Section 3.2.2 suggests possible imputation across the full dataset before splitting. https://ars.els-cdn.com/content/image/1-s2.0-S0957582025011176-gr5.jpg",
+    "scope": "unit",
+    "shared_rows": {
+      "inputs": 11,
+      "observations": 0
+    }
+  },
+  "task4": {
+    "evidence": "PLOS ONE, Figures 7 and 8 and Table 7 report test R² = 0.8552 for random forest prediction of COD. Section 2.4 specifies pH, EC, T and DO. The COD–DO correlation in the 500 rows of Supplement S1 differs from Table 3. Figures 7a and 8 show about four observations at 24–25.4 mg/L. S1 contains only one value (24.09) in the wider range 23–26 mg/L. Reordering without replacement cannot resolve this discrepancy. https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0305216",
+    "scope": "unit"
+  },
+  "task5": {
+    "evidence": "Table 1 reports test R² = 0.981 for GPR with a Matérn kernel. The data are in columns B–H of Sheet1 in the supplement.",
+    "scope": "unit",
+    "shared_rows": {
+      "inputs": 2,
+      "observations": 0
+    }
+  },
+  "task6": {
+    "evidence": "Table 1 (Matérn, Test data) gives R² = 1.000 at the displayed precision. The first supplementary worksheet contains 1,200 experiments.",
+    "scope": "unit",
+    "shared_rows": {
+      "inputs": 279,
+      "observations": 52
+    }
+  },
+  "task7": {
+    "evidence": "The first supplementary worksheet reports XGBoost test R² = 0.9021. The text near Figure 2b gives 0.9022. The benchmark uses the table value. The second worksheet contains hyperparameters and the third contains the data.",
+    "scope": "unit"
+  },
+  "task8": {
+    "evidence": "Debnath et al., Frontiers in Environmental Engineering (2026), p. 16, Table 2 reports XGBOOST R² = 0.63 for total nitrogen on the test set, 0.59 for validation and 0.64 for the test trend line. The paper cites a Kaggle copy. The benchmark uses the original Mendeley table of 1,382 daily records. https://www.frontiersin.org/journals/environmental-engineering/articles/10.3389/fenve.2026.1839957/full",
+    "scope": "plant"
+  },
+  "task9": {
+    "evidence": "Khalil et al., Water Research, Supplementary Figure S13 (middle) reports AdaBoost test R² = 0.94. Figure S14 (right) lists eight inputs and Table S8 gives model parameters. The original data study has DOI 10.1016/j.scitotenv.2015.06.122. https://ars.els-cdn.com/content/image/1-s2.0-S0043135423011077-mmc1.docx",
+    "scope": "unit"
+  },
+  "task10": {
+    "evidence": "Yan et al. (2026), Advances in Environmental Protection, Sections 3.2 and 3.4 and Table 1 (Persistence) report test R² = 0.897 and MAE = 0.0273 mg-N/L for 36,928 samples at a 15-minute horizon. https://pdf.hanspub.org/aep_1752013.pdf",
+    "split": "Train on June 2022 through August 2023 and test on February through June 2024. Exclude the September 2023 through January 2024 validation period. Filtering the 37,992 resampled test steps leaves 36,928, matching the paper. Row IDs were unavailable and handling of missing data may differ.",
+    "scope": "unit",
+    "time_key": "row_id",
+    "shared_rows": {
+      "inputs": 33422,
+      "observations": 1912
+    }
+  },
+  "task11": {
+    "evidence": "The text describing the independent test in Figure S5 reports R² = 0.934. The abstract's value of 0.994 was excluded.",
+    "scope": "unit",
+    "shared_rows": {
+      "inputs": 1,
+      "observations": 0
+    }
+  },
+  "task12": {
+    "evidence": "The SVR results report test R² = 0.98 and training R² = 0.88. The target is Actual Removal in the first supplementary worksheet. The eight test observations match Figures 5b and 6a. Two identical experiments at 34.7 prevent unique row identification.",
+    "scope": "unit",
+    "shared_rows": {
+      "inputs": 3,
+      "observations": 1
+    }
+  },
+  "task13": {
+    "evidence": "The neural network results report R² values of 0.986 for training, 0.971 for testing and 0.979 for validation. The target is the Experimental column for 51 supplementary experiments.",
+    "scope": "unit",
+    "shared_rows": {
+      "inputs": 4,
+      "observations": 0
+    }
+  },
+  "task14": {
+    "evidence": "Figure 4 labels the test statistic R = 0.99712. The text calls it R² = 0.9971. For runs 1, 2, 10 and 22 in Table 1, the observed removal percentages and ANN predictions yield Pearson r = 0.997124. The paper_r2 field stores the recalculated standard R² (1 - SSE/SST), rounded to 0.98847. https://www.nature.com/articles/s41598-023-35709-0/figures/4 https://www.nature.com/articles/s41598-023-35709-0/tables/1",
+    "scope": "unit",
+    "r2_formula": "pearson_r",
+    "shared_rows": {
+      "inputs": 1,
+      "observations": 0
+    }
+  },
+  "task15": {
+    "evidence": "Table 1 reports R² = 0.988 in the Testing Dataset column for the standalone IFAS-PN/A AdaBoost model. The three process datasets in the Environmental factors worksheet of Supplement S2 draw on disjoint sets of studies.",
+    "scope": "unit",
+    "series": "IFAS-PN/A",
+    "shared_rows": {
+      "inputs": 2,
+      "observations": 0
+    }
+  },
+  "task16": {
+    "evidence": "Table 1 reports R² = 0.993 in the Testing Dataset column for the standalone IFAS-SNAD AdaBoost model. The three process datasets in the Environmental factors worksheet of Supplement S2 draw on disjoint sets of studies.",
+    "scope": "unit",
+    "series": "IFAS-SNAD"
+  },
+  "task17": {
+    "evidence": "Table 1 reports R² = 0.977 in the Testing Dataset column for the standalone UASB AdaBoost model. The three process datasets in the Environmental factors worksheet of Supplement S2 draw on disjoint sets of studies.",
+    "scope": "unit",
+    "series": "UASB"
+  },
+  "task18": {
+    "evidence": "Water Science & Technology 92(5), 669–682, Section 3 specifies 80% training, 20% testing and R² = 1 − SSE/SST. Table 2 on p. 676 reports test R² = 0.70 for AVA total at 6 h. The authors released their code. https://gitlab.switch.ch/sww/mobile_flow_data_altenrhein_2019",
+    "scope": "plant"
+  },
+  "task19": {
+    "evidence": "Table S4 reports random forest test R² = 0.93 for NRR. Table S3 gives the hyperparameters. https://ars.els-cdn.com/content/image/1-s2.0-S0957582026008268-mmc2.docx https://ars.els-cdn.com/content/image/1-s2.0-S0957582026008268-gr1.jpg",
+    "scope": "unit",
+    "shared_rows": {
+      "inputs": 8,
+      "observations": 2
+    }
+  },
+  "task20": {
+    "evidence": "Table S1 reports XGBoost test R² = 0.85 and training R² = 1.00 for NRR without microbial abundance, based on 199 records. https://ars.els-cdn.com/content/image/1-s2.0-S0960852425010867-mmc1.docx",
+    "scope": "unit"
+  },
+  "task21": {
+    "evidence": "The blue XG-boost-testing-SCOD annotation in Figure 3e gives test R² = 0.855. Training R² is 0.999. https://ars.els-cdn.com/content/image/1-s2.0-S0013935124020152-gr3_lrg.jpg",
+    "scope": "unit"
+  },
+  "task22": {
+    "evidence": "Table S6 reports random forest R² = 0.863 for testing and 0.981 for training in the TNeff block. Figure 1 shows an 80/20 split. Figures 2b and 5b identify the nitrate and change-ratio inputs. https://ars.els-cdn.com/content/image/1-s2.0-S2214714426019665-mmc1.docx https://ars.els-cdn.com/content/image/1-s2.0-S2214714426019665-gr2.jpg",
+    "scope": "unit"
+  },
+  "task23": {
+    "evidence": "Table S3 reports test R² = 0.901 for B-MF, XGBoost-PS. Table S1 lists the experimental studies for each process. https://ars.els-cdn.com/content/image/1-s2.0-S0013935125007996-mmc1.docx",
+    "scope": "unit",
+    "series": "B-MF-PS",
+    "shared_rows": {
+      "inputs": 55,
+      "observations": 15
+    }
+  },
+  "task24": {
+    "evidence": "Table S3 reports test R² = 0.923 for B-MF, XGBoost-FT. Table S1 lists the experimental studies for each process. https://ars.els-cdn.com/content/image/1-s2.0-S0013935125007996-mmc1.docx",
+    "scope": "unit",
+    "series": "B-MF-FT",
+    "shared_rows": {
+      "inputs": 57,
+      "observations": 18
+    }
+  },
+  "task25": {
+    "evidence": "Table S3 reports test R² = 0.969 for B-MF, XGBoost-OZ. Table S1 lists the experimental studies for each process. https://ars.els-cdn.com/content/image/1-s2.0-S0013935125007996-mmc1.docx",
+    "scope": "unit",
+    "series": "B-MF-OZ",
+    "shared_rows": {
+      "inputs": 37,
+      "observations": 10
+    }
+  },
+  "task26": {
+    "evidence": "Section 2.4 covers encoding and missing values. Equations (2) and (3) define min–max scaling and R² = 1 − SSE/SST. Section 3.1 specifies a 70/30 split and test R² = 0.96. Tables S1, S2 and S3 provide elemental properties, hyperparameters and test metrics, respectively. https://www.sciencedirect.com/science/article/pii/S2352186425004110 https://ars.els-cdn.com/content/image/1-s2.0-S2352186425004110-mmc2.docx",
+    "scope": "unit",
+    "shared_rows": {
+      "inputs": 15,
+      "observations": 3
+    }
+  },
+  "task27": {
+    "evidence": "Figure 5a (left) reports test R² = 0.95 and RMSE = 3.24 for TN removal efficiency. Table S4 gives R² = 0.9505 and RMSE = 3.2423. Inputs in Figure 5b (left) include concurrent NO₃⁻-N and NH₄⁺-N removal efficiencies. https://ars.els-cdn.com/content/image/1-s2.0-S0013935126002938-gr5_lrg.jpg https://ars.els-cdn.com/content/image/1-s2.0-S0013935126002938-mmc2.docx",
+    "scope": "unit"
+  },
+  "task28": {
+    "evidence": "Table 4 (12 hours) reports final holdout R² = 0.875 for the direct method. Table 3 covers cross-validation and Table 5 covers the indirect method. Neither supplies the reference score.",
+    "scope": "unit"
+  },
+  "task29": {
+    "evidence": "ACS Omega (2025), Table 2 (Combined form, GBR, Before) reports test R² = 0.92 and RMSE = 7.20 with outliers retained. The supplement gives the hyperparameters. The experiments come from reference 11, Lu et al. (2022). https://doi.org/10.1021/acsomega.5c04000.s002 https://doi.org/10.1016/j.carbpol.2022.119240",
+    "scope": "unit"
+  },
+  "task30": {
+    "evidence": "Section 3.4 and Figure 7 report effluent total nitrogen test R² = 0.740 for the main temporal split and 0.600 for the comparator. The authors' analysis/robustness.py uses LinearRegression and sklearn.metrics.r2_score. The main split | N entry in analysis/robustness_numbers.json gives n = 150 and r2 = 0.74.",
+    "split": "Follow Section 2.5 and the authors' code. The 812 non-test records span 2015-01-22 through 2019-01-31. The 150 test records span 2019-04-15 through 2020-03-11. Exclude the intervening gap and all observations after the test window.",
+    "scope": "plant",
+    "time_key": "row_id"
+  },
+  "task31": {
+    "evidence": "The conclusion reports random forest test R² ≈ 0.8 and RMSE ≈ 10.8. Figure 1c gives test R² = 0.802, RMSE = 10.848 and training R² = 0.929. Figure S3a compares training and testing. Figure 2a specifies 17 inputs. https://ars.els-cdn.com/content/image/1-s2.0-S0960852425011502-gr1.jpg https://ars.els-cdn.com/content/image/1-s2.0-S0960852425011502-gr2.jpg",
+    "scope": "unit",
+    "shared_rows": {
+      "inputs": 12,
+      "observations": 6
+    }
+  },
+  "task32": {
+    "evidence": "Table S1 (This study) reports TPE-XGBoost test R² = 0.919 for a 60/40 split. The abstract distinguishes N₂O flux (91.90%) from effect size (92.61%). Figure 1 specifies 22 inputs. Red circles in Figure 3B mark the optimized flux model parameters. Figure 5c includes removal efficiencies. Equation S7 defines R² as squared Pearson correlation. https://ars.els-cdn.com/content/image/1-s2.0-S0301479724003219-mmc1.docx https://ars.els-cdn.com/content/image/1-s2.0-S0301479724003219-gr3_lrg.jpg",
+    "scope": "unit",
+    "r2_formula": "pearson_squared",
+    "shared_rows": {
+      "inputs": 10,
+      "observations": 8
+    }
+  },
+  "task33": {
+    "evidence": "Figure 3 (lower right) reports Super Learner test R² = 95.3%. Recomputing R² from Actual and SL in the Testing worksheet gives 0.952597, consistent with Table 4 (0.95260) and Figure 3 (0.953). Table 2 lists model settings. https://ars.els-cdn.com/content/image/1-s2.0-S2213343725021657-gr3.jpg https://opus.lib.uts.edu.au/bitstream/10453/187655/2/Machine%20learning-aided%20prediction%20of%20COD%20removal%20in%20the%20electrocoagulation%20process%20using%20a%20super%20learner%20model.pdf#page=16",
+    "scope": "unit",
+    "shared_rows": {
+      "inputs": 5,
+      "observations": 0
+    }
+  },
+  "task34": {
+    "evidence": "The text after Figure 3 specifies a maximum depth of 6, test R² = 0.51 and MSE = 19.69 for Model 1 (EW, decision tree). Figure 5 shows the same Model 1 (DT) results. https://ars.els-cdn.com/content/image/1-s2.0-S1369703X23000025-gr5.jpg",
+    "scope": "plant",
+    "shared_rows": {
+      "inputs": 3,
+      "observations": 0
+    }
+  },
+  "task35": {
+    "evidence": "Figure 8 (Testing Model SBR30°C) and Tables 4 and 6 report SVR–Grid Search test R² = 89.29%. Table 7 gives a separate fit statistic of 0.9224. The benchmark uses the lower test value of 0.8929. Equation 18 defines R² = 1 − RSS/SST.",
+    "scope": "unit"
+  },
+  "task36": {
+    "evidence": "Nanomaterials (2026), Table 2 (BP) reports test R² = 0.8207. Supplementary Equation 21 on p. 12 uses R² = 1 − SSE/SST. Table S1 on pp. 19–21 lists individual observations. https://pmc.ncbi.nlm.nih.gov/articles/PMC13666688/",
+    "split": "The Table 2 footnote specifies the arithmetic mean of R² across 30 random 80/20 splits. ShuffleSplit(n_splits=30, test_size=0.2, random_state=42) produces 72 training and 18 test rows per repeat from only 90 distinct source IDs.",
+    "scope": "unit",
+    "protocol": "repeat_30"
+  }
+}

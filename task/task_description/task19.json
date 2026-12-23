@@ -1,0 +1,178 @@
+{
+  "task": "Predict the volumetric nitrogen removal rate in an anammox treatment unit using hydraulic conditions, influent composition, and biochar properties.",
+  "plant_description": {
+    "name": "Experimental biochar-enhanced anammox system",
+    "location": "Data compiled from multiple studies",
+    "influent_source": "Wastewater containing ammonium and nitrite",
+    "design_capacity": "no",
+    "daily_flow": "no",
+    "hrt": "The HRT column gives the hydraulic retention time for each record.",
+    "process_flow": {
+      "flow1": "Inlet for wastewater containing ammonium and nitrite",
+      "flow2": "Biochar-enhanced anammox reactor",
+      "flow3": "Treatment unit outlet"
+    }
+  },
+  "paper_model": "The random forest model in Figure 1 and Tables S3 and S4 uses 42 trees with a maximum depth of 9, a minimum of 2 samples per split, and a minimum of 1 sample per leaf. The benchmark applies min–max scaling to the predictors and target using the ranges in the non-test set and converts predictions back to the original scale.",
+  "paper_r2": 0.93,
+  "dataset": {
+    "nontest": {
+      "sample_count": 761,
+      "path": "./task/dataset/task19/nontest.csv"
+    },
+    "test": {
+      "sample_count": 191,
+      "path": "./task/dataset/task19/test.csv"
+    },
+    "note": "The authors' Imputed data worksheet contains 952 rows with valid nitrogen removal rates (NRR). The benchmark retains all 27 predictors as imputed in the worksheet and excludes ΔAMX. Imputation preceded the split, so it is unclear whether every imputation used training data alone. The row_id field records the source worksheet row number. Two test rows have identical inputs and targets but distinct row numbers."
+  },
+  "feature": [
+    {
+      "name": "temperature",
+      "meaning": "Operating temperature",
+      "unit": "°C"
+    },
+    {
+      "name": "HRT",
+      "meaning": "Hydraulic retention time",
+      "unit": "h"
+    },
+    {
+      "name": "nh4_in",
+      "meaning": "Influent ammonium nitrogen concentration",
+      "unit": "mg/L"
+    },
+    {
+      "name": "no2_in",
+      "meaning": "Influent nitrite nitrogen concentration",
+      "unit": "mg/L"
+    },
+    {
+      "name": "cod_in",
+      "meaning": "Influent chemical oxygen demand",
+      "unit": "mg/L"
+    },
+    {
+      "name": "hco3_in",
+      "meaning": "Influent bicarbonate concentration",
+      "unit": "mg/L"
+    },
+    {
+      "name": "dose",
+      "meaning": "Biochar dose",
+      "unit": "g/L"
+    },
+    {
+      "name": "size",
+      "meaning": "Biochar particle size",
+      "unit": "μm"
+    },
+    {
+      "name": "SSA",
+      "meaning": "Specific surface area of biochar",
+      "unit": "m²/g"
+    },
+    {
+      "name": "TPV",
+      "meaning": "Total pore volume of biochar",
+      "unit": "cm³/kg"
+    },
+    {
+      "name": "C",
+      "meaning": "Mass fraction of carbon in biochar",
+      "unit": "wt%"
+    },
+    {
+      "name": "H",
+      "meaning": "Mass fraction of hydrogen in biochar",
+      "unit": "wt%"
+    },
+    {
+      "name": "O",
+      "meaning": "Mass fraction of oxygen in biochar",
+      "unit": "wt%"
+    },
+    {
+      "name": "N",
+      "meaning": "Mass fraction of nitrogen in biochar",
+      "unit": "wt%"
+    },
+    {
+      "name": "S",
+      "meaning": "Mass fraction of sulfur in biochar",
+      "unit": "wt%"
+    },
+    {
+      "name": "N_C",
+      "meaning": "Nitrogen-to-carbon ratio",
+      "unit": "1"
+    },
+    {
+      "name": "H_C",
+      "meaning": "Hydrogen-to-carbon ratio",
+      "unit": "1"
+    },
+    {
+      "name": "O_C",
+      "meaning": "Oxygen-to-carbon ratio",
+      "unit": "1"
+    },
+    {
+      "name": "group_OH",
+      "meaning": "Code for the OH functional group in biochar as recorded in the source worksheet",
+      "unit": "1"
+    },
+    {
+      "name": "group_C-H",
+      "meaning": "Code for the C-H functional group in biochar as recorded in the source worksheet",
+      "unit": "1"
+    },
+    {
+      "name": "group_CH2",
+      "meaning": "Code for the CH2 functional group in biochar as recorded in the source worksheet",
+      "unit": "1"
+    },
+    {
+      "name": "group_C=C",
+      "meaning": "Code for the C=C functional group in biochar as recorded in the source worksheet",
+      "unit": "1"
+    },
+    {
+      "name": "group_C=O",
+      "meaning": "Code for the C=O functional group in biochar as recorded in the source worksheet",
+      "unit": "1"
+    },
+    {
+      "name": "group_C-N",
+      "meaning": "Code for the C-N functional group in biochar as recorded in the source worksheet",
+      "unit": "1"
+    },
+    {
+      "name": "group_C-O",
+      "meaning": "Code for the C-O functional group in biochar as recorded in the source worksheet",
+      "unit": "1"
+    },
+    {
+      "name": "group_COOH",
+      "meaning": "Code for the COOH functional group in biochar as recorded in the source worksheet",
+      "unit": "1"
+    },
+    {
+      "name": "group_C-O-C",
+      "meaning": "Code for the C-O-C functional group in biochar as recorded in the source worksheet",
+      "unit": "1"
+    }
+  ],
+  "label": {
+    "name": "NRR",
+    "meaning": "Volumetric nitrogen removal rate",
+    "unit": "kg/(m³·d)"
+  },
+  "source": {
+    "doi": "10.1016/j.psep.2026.109209",
+    "title": "An interpretable machine-learning assessment of the trade-off between biochar properties and operational conditions for nitrogen removal in anammox systems",
+    "year": 2026,
+    "code_web": null,
+    "data_web": "https://ars.els-cdn.com/content/image/1-s2.0-S0957582026008268-mmc1.xlsx"
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "task": "Simulate the ammonia nitrogen concentration in an electrochemical nitrogen removal unit for wastewater using reaction time, water quality, and cathode potential.",
+  "plant_description": {
+    "name": "Single-chamber BiOCl/DSA experimental system for electrochemical nitrogen removal",
+    "location": "no",
+    "influent_source": "Nitrate-containing test solutions",
+    "design_capacity": "100 mL batch reactor",
+    "daily_flow": "no",
+    "hrt": "no",
+    "process_flow": {
+      "flow1": "Influent preparation",
+      "flow2": "Single-chamber electrochemical reactor",
+      "flow3": "Sampling of the reaction solution at regular intervals"
+    }
+  },
+  "paper_model": "The backpropagation (BP) neural network serves as the comparison model in Table 2. Inputs and outputs are normalized using the training set as described in S5. The paper does not specify all network settings. The implementation uses a 5→10→1 architecture and the L-BFGS optimizer. Fivefold cross-validation within the training set selects the activation function and L2 regularization strength based on mean squared error (MSE). Predictions are converted back to the original units.",
+  "paper_r2": 0.8207,
+  "dataset": {
+    "nontest": {
+      "sample_count": 72,
+      "path": "./task/dataset/task36/nontest.csv"
+    },
+    "test": {
+      "sample_count": 18,
+      "path": "./task/dataset/task36/test.csv"
+    },
+    "note": "The 90 observations from Table S1 retain their original row numbers. Cathode potentials are represented by their absolute values. The two CSV files store the first split. The full table is reconstructed by sorting row_id numerically before performing 30 random holdout splits. Each split uses an independently fitted model to predict only the observations held out in that split."
+  },
+  "feature": [
+    {
+      "name": "time",
+      "meaning": "Reaction time",
+      "unit": "min"
+    },
+    {
+      "name": "KCl",
+      "meaning": "Potassium chloride concentration",
+      "unit": "mg/L"
+    },
+    {
+      "name": "NO3_N_initial",
+      "meaning": "Initial nitrate nitrogen concentration",
+      "unit": "mg N/L"
+    },
+    {
+      "name": "cathode_potential_magnitude",
+      "meaning": "Absolute value of the cathode potential relative to the Ag/AgCl reference electrode",
+      "unit": "V"
+    },
+    {
+      "name": "pH",
+      "meaning": "Solution pH",
+      "unit": "dimensionless"
+    }
+  ],
+  "label": {
+    "name": "NH4_N",
+    "meaning": "Ammonia nitrogen concentration in the electrochemical reaction solution",
+    "unit": "mg N/L"
+  },
+  "source": {
+    "doi": "10.3390/nano16191219",
+    "title": "Machine Learning-Assisted Analysis of Chloride-Enhanced BiOCl/DSA Anode for Synergistic Denitrification and Tetracycline Degradation: Performance, Mechanisms, and Product Regulation",
+    "year": 2026,
+    "code_web": null,
+    "data_web": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13666688.1/nanomaterials-16-01219-s001.zip"
+  }
+}

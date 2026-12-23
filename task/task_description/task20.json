@@ -1,0 +1,88 @@
+{
+  "task": "Estimate the volumetric nitrogen removal rate in a single-stage partial nitritation and anammox (PN/A) system using influent ammonium nitrogen, free ammonia, free nitrous acid, nitrogen loading, and operating conditions.",
+  "plant_description": {
+    "name": "Single-stage PN/A reactor",
+    "location": "Data compiled from multiple studies",
+    "influent_source": "Wastewater containing ammonium",
+    "design_capacity": "no",
+    "daily_flow": "no",
+    "hrt": "The HRT column gives the hydraulic retention time for each record.",
+    "process_flow": {
+      "flow1": "Inlet for wastewater containing ammonium",
+      "flow2": "Single-stage partial nitritation and anammox reactor",
+      "flow3": "Treatment unit outlet"
+    }
+  },
+  "paper_model": "The benchmark uses the study's XGBoost model that excludes microbial abundance. Within the ranges in Table S2, the reproduction fixes the number of trees at 100, maximum depth at 5, learning rate at 0.1, both row and column sampling fractions at 1, and gamma at 0. The original inputs are influent ammonium nitrogen, free ammonia (FA), free nitrous acid (FNA), days of operation, dissolved oxygen, pH, hydraulic retention time, temperature, and nitrogen loading.",
+  "paper_r2": 0.85,
+  "dataset": {
+    "nontest": {
+      "sample_count": 159,
+      "path": "./task/dataset/task20/nontest.csv"
+    },
+    "test": {
+      "sample_count": 40,
+      "path": "./task/dataset/task20/test.csv"
+    },
+    "note": "The benchmark retains all 199 nonmissing nitrogen removal rates from the NRR worksheet. NLR denotes the influent nitrogen loading rate. The row_id field records the original worksheet row number and is excluded from the predictors. It uses concurrent FA and FNA measurements from the worksheet without assuming that either was known in advance."
+  },
+  "feature": [
+    {
+      "name": "nh4_in",
+      "meaning": "Influent ammonium nitrogen concentration",
+      "unit": "mg/L"
+    },
+    {
+      "name": "FA",
+      "meaning": "Free ammonia concentration",
+      "unit": "mg/L"
+    },
+    {
+      "name": "FNA",
+      "meaning": "Free nitrous acid concentration",
+      "unit": "mg/L"
+    },
+    {
+      "name": "days",
+      "meaning": "Days of operation",
+      "unit": "d"
+    },
+    {
+      "name": "O2",
+      "meaning": "Dissolved oxygen concentration",
+      "unit": "mg/L"
+    },
+    {
+      "name": "pH",
+      "meaning": "Reactor pH",
+      "unit": "1"
+    },
+    {
+      "name": "HRT",
+      "meaning": "Hydraulic retention time",
+      "unit": "h"
+    },
+    {
+      "name": "temperature",
+      "meaning": "Operating temperature",
+      "unit": "°C"
+    },
+    {
+      "name": "NLR",
+      "meaning": "Volumetric influent nitrogen loading rate",
+      "unit": "kg/(m³·d)"
+    }
+  ],
+  "label": {
+    "name": "NRR",
+    "meaning": "Volumetric nitrogen removal rate",
+    "unit": "kg/(m³·d)"
+  },
+  "source": {
+    "doi": "10.1016/j.biortech.2025.133119",
+    "title": "Predicting and interpreting nitrogen removal performance and functional microbial abundance of single-stage partial nitrification and anammox system using machine learning methods",
+    "year": 2025,
+    "code_web": null,
+    "data_web": "https://ars.els-cdn.com/content/image/1-s2.0-S0960852425010867-mmc2.xlsx"
+  }
+}

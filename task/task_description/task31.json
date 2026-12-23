@@ -1,0 +1,128 @@
+{
+  "task": "Predict in situ excess sludge reduction from wastewater and sludge properties, reactor characteristics, and operating conditions.",
+  "plant_description": {
+    "name": "In situ excess sludge reduction system for wastewater treatment",
+    "location": "Compiled from multiple studies",
+    "influent_source": "Sludge from wastewater treatment",
+    "design_capacity": "no",
+    "daily_flow": "no",
+    "hrt": "Reported for each record in the HRT column.",
+    "process_flow": {
+      "flow1": "Sludge inlet from the wastewater treatment process",
+      "flow2": "In situ sludge reduction unit",
+      "flow3": "Treatment unit outlet"
+    }
+  },
+  "paper_model": "The random forest model in Figure 1c uses all 17 inputs shown in Figure 2a. The full set of hyperparameters could not be verified. The model uses 100 trees and the scikit-learn defaults for all other settings.",
+  "paper_r2": 0.802,
+  "dataset": {
+    "nontest": {
+      "sample_count": 272,
+      "path": "./task/dataset/task31/nontest.csv"
+    },
+    "test": {
+      "sample_count": 69,
+      "path": "./task/dataset/task31/test.csv"
+    },
+    "note": "The dataset retains all 341 rows and the original category codes from the authors' Sheet1. The 'Sludge reduction' values are unchanged, with units taken from Figure 1. The row_id field gives the original worksheet row number. Six test rows have the same features and target values as rows in the non-test set."
+  },
+  "feature": [
+    {
+      "name": "method",
+      "meaning": "In situ sludge reduction process code",
+      "unit": "1"
+    },
+    {
+      "name": "reactor",
+      "meaning": "Wastewater treatment process code",
+      "unit": "1"
+    },
+    {
+      "name": "SRT",
+      "meaning": "Sludge retention time",
+      "unit": "d"
+    },
+    {
+      "name": "HRT",
+      "meaning": "Hydraulic retention time",
+      "unit": "d"
+    },
+    {
+      "name": "MLSS",
+      "meaning": "Mixed liquor suspended solids concentration",
+      "unit": "g/L"
+    },
+    {
+      "name": "reagent",
+      "meaning": "Treatment reagent type code",
+      "unit": "1"
+    },
+    {
+      "name": "dosage",
+      "meaning": "Reagent dose",
+      "unit": "mg/L"
+    },
+    {
+      "name": "energy",
+      "meaning": "Treatment power density",
+      "unit": "W/mL"
+    },
+    {
+      "name": "reflux_ratio",
+      "meaning": "Sludge return ratio",
+      "unit": "%"
+    },
+    {
+      "name": "frequency",
+      "meaning": "Treatment frequency",
+      "unit": "treatments/day"
+    },
+    {
+      "name": "stage",
+      "meaning": "Sludge return stage code",
+      "unit": "1"
+    },
+    {
+      "name": "time",
+      "meaning": "Treatment duration",
+      "unit": "min"
+    },
+    {
+      "name": "DO",
+      "meaning": "Dissolved oxygen concentration",
+      "unit": "mg/L"
+    },
+    {
+      "name": "temperature",
+      "meaning": "Treatment temperature",
+      "unit": "°C"
+    },
+    {
+      "name": "wastewater",
+      "meaning": "Wastewater type code",
+      "unit": "1"
+    },
+    {
+      "name": "sludge",
+      "meaning": "Sludge type code",
+      "unit": "1"
+    },
+    {
+      "name": "pH",
+      "meaning": "pH of the sludge undergoing treatment",
+      "unit": "1"
+    }
+  ],
+  "label": {
+    "name": "sludge_reduction",
+    "meaning": "In situ excess sludge reduction, in the units used in Figure 1 of the paper",
+    "unit": "mg/L"
+  },
+  "source": {
+    "doi": "10.1016/j.biortech.2025.133183",
+    "title": "Prediction and optimization of in-situ excess sludge reduction in wastewater treatment process by machine learning",
+    "year": 2025,
+    "code_web": null,
+    "data_web": "https://ars.els-cdn.com/content/image/1-s2.0-S0960852425011502-mmc1.xlsx"
+  }
+}

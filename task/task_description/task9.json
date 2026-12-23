@@ -1,0 +1,83 @@
+{
+  "task": "Simulate the nitrous oxide emission rate from the oxidation ditch in the northern treatment train using nitrogen species, dissolved oxygen, suspended solids and water temperature measured in the ditch.",
+  "plant_description": {
+    "name": "Kralingseveer Wastewater Treatment Plant",
+    "location": "Rotterdam area, the Netherlands",
+    "influent_source": "Urban domestic wastewater",
+    "design_capacity": "no",
+    "daily_flow": "no",
+    "hrt": "no",
+    "process_flow": {
+      "flow1": "Plug-flow reactor",
+      "flow2": "Carrousel oxidation ditch in the northern treatment train",
+      "flow3": "Secondary clarifier"
+    }
+  },
+  "paper_model": "Khalil et al. used a reduced AdaBoost regression model with eight predictors to simulate N₂O emissions from the oxidation ditch in the northern treatment train. Table S8 specifies 800 trees with a maximum depth of 18, a learning rate of 1 and squared loss. The min–max scaler is fitted only on the non-test set.",
+  "paper_r2": 0.94,
+  "dataset": {
+    "nontest": {
+      "path": "./task/dataset/task9/nontest.csv",
+      "sample_count": 4404
+    },
+    "test": {
+      "path": "./task/dataset/task9/test.csv",
+      "sample_count": 1102
+    },
+    "note": "Duplicate measurements from the northern treatment train were averaged by timestamp before hourly aggregation. Only hours with valid observations for all variables from March 2011 to January 2012 were retained. The target was never interpolated. The row_id field identifies the hour and is excluded from modeling. Target values are unchanged from the original files of Daelman et al. Following Section 1.2 of the supplementary material of Raesi et al. (10.1021/acsestengg.6c00364), the values are interpreted as g N/h. The figure caption in the original modeling paper may have mislabeled the units as kg N/h. The random holdout evaluates simulation under similar operating conditions and cannot establish forecasting performance."
+  },
+  "feature": [
+    {
+      "name": "NH4_CARR_N",
+      "meaning": "Ammonia nitrogen concentration in the northern oxidation ditch",
+      "unit": "mg N/L"
+    },
+    {
+      "name": "NO3_CARR_N",
+      "meaning": "Nitrate nitrogen concentration in the northern oxidation ditch",
+      "unit": "mg N/L"
+    },
+    {
+      "name": "NO2_CARR_N",
+      "meaning": "Nitrite nitrogen concentration in the northern oxidation ditch",
+      "unit": "mg N/L"
+    },
+    {
+      "name": "DO1_CARR_N",
+      "meaning": "Dissolved oxygen at monitoring point 1 in the northern oxidation ditch",
+      "unit": "mg/L"
+    },
+    {
+      "name": "DO2_CARR_N",
+      "meaning": "Dissolved oxygen at monitoring point 2 in the northern oxidation ditch",
+      "unit": "mg/L"
+    },
+    {
+      "name": "DO3_CARR_N",
+      "meaning": "Dissolved oxygen at monitoring point 3 in the northern oxidation ditch",
+      "unit": "mg/L"
+    },
+    {
+      "name": "TSS_CARR_N",
+      "meaning": "Total suspended solids concentration in the northern oxidation ditch",
+      "unit": "g/L"
+    },
+    {
+      "name": "TEMP_CARR_N",
+      "meaning": "Water temperature in the northern oxidation ditch",
+      "unit": "°C"
+    }
+  ],
+  "label": {
+    "name": "N2O_CARR_N",
+    "meaning": "Nitrous oxide emission rate from the northern oxidation ditch, expressed as nitrogen",
+    "unit": "g N/h"
+  },
+  "source": {
+    "doi": "10.1016/j.watres.2023.120667",
+    "title": "Machine learning for modeling N2O emissions from wastewater treatment plants: Aligning model performance, complexity, and interpretability",
+    "year": 2023,
+    "code_web": null,
+    "data_web": "https://ars.els-cdn.com/content/image/1-s2.0-S0048969715303272-mmc1.csv"
+  }
+}

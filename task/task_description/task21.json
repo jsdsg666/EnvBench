@@ -1,0 +1,78 @@
+{
+  "task": "Predict soluble chemical oxygen demand (SCOD) after sludge pretreatment using sludge properties and sonication conditions.",
+  "plant_description": {
+    "name": "Ultrasonic pretreatment experiments on sewage sludge",
+    "location": "Data compiled from multiple studies",
+    "influent_source": "Sludge from wastewater treatment plants",
+    "design_capacity": "no",
+    "daily_flow": "no",
+    "hrt": "no",
+    "process_flow": {
+      "flow1": "Sewage sludge inlet",
+      "flow2": "Ultrasonic pretreatment unit",
+      "flow3": "Treatment unit outlet"
+    }
+  },
+  "paper_model": "The benchmark uses the XGBoost regression model in Figure 3e of the study. It retains all 7 original inputs and encodes sludge source numerically. The final hyperparameters could not be verified, so the reproduction uses 100 trees, a maximum depth of 6, and a learning rate of 0.3.",
+  "paper_r2": 0.855,
+  "dataset": {
+    "nontest": {
+      "path": "./task/dataset/task21/nontest.csv",
+      "sample_count": 254
+    },
+    "test": {
+      "path": "./task/dataset/task21/test.csv",
+      "sample_count": 64
+    },
+    "note": "The SCOD worksheet contains 318 original records, including controls with an ultrasonic frequency of zero. The benchmark retains the authors' original concentration values and units and excludes labels from the other two worksheets. The row_id field records the original worksheet row number and is excluded from the predictors."
+  },
+  "feature": [
+    {
+      "name": "frequency",
+      "meaning": "Ultrasonic frequency",
+      "unit": "kHz"
+    },
+    {
+      "name": "power",
+      "meaning": "Ultrasonic power",
+      "unit": "W"
+    },
+    {
+      "name": "time",
+      "meaning": "Sonication time",
+      "unit": "min"
+    },
+    {
+      "name": "sludge",
+      "meaning": "Sludge concentration",
+      "unit": "g/L"
+    },
+    {
+      "name": "source",
+      "meaning": "Sludge source (1 = primary sludge, 2 = secondary sludge, 3 = sludge from the thickener, 4 = mixed sludge)",
+      "unit": "1"
+    },
+    {
+      "name": "pH",
+      "meaning": "Sludge pH",
+      "unit": "1"
+    },
+    {
+      "name": "volume",
+      "meaning": "Volume treated",
+      "unit": "L"
+    }
+  ],
+  "label": {
+    "name": "SCOD",
+    "meaning": "Soluble chemical oxygen demand",
+    "unit": "mg/L"
+  },
+  "source": {
+    "doi": "10.1016/j.envres.2024.120108",
+    "title": "Application of machine learning in ultrasonic pretreatment of sewage sludge: Prediction and optimization",
+    "year": 2024,
+    "code_web": null,
+    "data_web": "https://ars.els-cdn.com/content/image/1-s2.0-S0013935124020152-mmc1.xlsx"
+  }
+}

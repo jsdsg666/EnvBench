@@ -1,0 +1,61 @@
+{
+  "task": "Predict the percentage of lead ions removed using initial lead concentration, pH, adsorbent dose, and contact time.",
+  "plant_description": {
+    "name": "Montmorillonite adsorption unit",
+    "location": "no",
+    "influent_source": "Synthetic wastewater containing lead",
+    "design_capacity": "no",
+    "daily_flow": "no",
+    "hrt": "no",
+    "process_flow": {
+      "flow1": "MMT K10 montmorillonite reactor"
+    }
+  },
+  "paper_model": "The 4–10–1 neural network in Figure 4 uses a tansig hidden layer and a purelin output layer. Equation (2) scales the data to [0.1, 0.9]. Training uses the Levenberg–Marquardt algorithm with a fixed random seed of 42. The model with the lowest validation error is selected from 10 initializations. The authors did not release the original weights or initialization details.",
+  "paper_r2": 0.98847,
+  "dataset": {
+    "nontest": {
+      "sample_count": 24,
+      "path": "./task/dataset/task14/nontest.csv"
+    },
+    "test": {
+      "sample_count": 4,
+      "path": "./task/dataset/task14/test.csv"
+    },
+    "note": "Table 1 contains 28 rows. Of the 24 non-test rows, the first 20 are used for fitting and the last 4 for validation. The test set contains 4 rows. The reference R² was recalculated as 1 − SSE/SST from the observed removal percentages and ANN predictions in Table 1 for runs 1, 2, 10 and 22."
+  },
+  "feature": [
+    {
+      "name": "pH",
+      "meaning": "Solution pH",
+      "unit": "1"
+    },
+    {
+      "name": "dose",
+      "meaning": "Montmorillonite dose",
+      "unit": "g/L"
+    },
+    {
+      "name": "time",
+      "meaning": "Contact time",
+      "unit": "min"
+    },
+    {
+      "name": "pb_in",
+      "meaning": "Initial lead ion concentration",
+      "unit": "mg/L"
+    }
+  ],
+  "label": {
+    "name": "pb_removal",
+    "meaning": "Lead ion removal efficiency",
+    "unit": "%"
+  },
+  "source": {
+    "doi": "10.1038/s41598-023-35709-0",
+    "title": "Modeling, optimization and efficient use of MMT K10 nanoclay for Pb (II) removal using RSM, ANN and GA",
+    "year": 2023,
+    "code_web": null,
+    "data_web": "https://www.nature.com/articles/s41598-023-35709-0/tables/1"
+  }
+}

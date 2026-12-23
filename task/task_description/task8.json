@@ -1,0 +1,76 @@
+{
+  "task": "Estimate the total nitrogen (TN) concentration using concurrent water quality measurements at the wastewater treatment plant and meteorological observations.",
+  "plant_description": {
+    "name": "Eastern Treatment Plant, Melbourne",
+    "location": "Melbourne, Australia",
+    "influent_source": "Municipal wastewater",
+    "design_capacity": "no",
+    "daily_flow": "no",
+    "hrt": "no",
+    "process_flow": {
+      "flow1": "Influent water quality monitoring point"
+    }
+  },
+  "paper_model": "Debnath et al. (2026) estimated total nitrogen using 7 predictors. They standardized the inputs using the training set and fitted an XGBoost regression model with 100 trees, a maximum depth of 6 and a learning rate of 0.3.",
+  "paper_r2": 0.63,
+  "dataset": {
+    "nontest": {
+      "sample_count": 967,
+      "path": "./task/dataset/task8/nontest.csv"
+    },
+    "test": {
+      "sample_count": 208,
+      "path": "./task/dataset/task8/test.csv"
+    },
+    "note": "The dataset contains 1,382 daily records from January 2014 to June 2019, created by matching plant monitoring data with weather observations by date. The source is the original version published by Bagehrzadeh on Mendeley Data under CC BY 4.0. The row_id field contains the date. The dataset has 967 training, 207 validation and 208 test records. The 207 validation records were used to compare feature selection methods and were kept separate from the training set. The paper does not list the final predictors, so the reproduction uses the seven highest-ranked features from an ANOVA on the training set."
+  },
+  "feature": [
+    {
+      "name": "COD",
+      "meaning": "Chemical oxygen demand",
+      "unit": "mg/L"
+    },
+    {
+      "name": "BOD",
+      "meaning": "Biochemical oxygen demand",
+      "unit": "mg/L"
+    },
+    {
+      "name": "Am",
+      "meaning": "Ammonia nitrogen",
+      "unit": "mg/L"
+    },
+    {
+      "name": "T",
+      "meaning": "Mean air temperature",
+      "unit": "degC"
+    },
+    {
+      "name": "TM",
+      "meaning": "Maximum air temperature",
+      "unit": "degC"
+    },
+    {
+      "name": "Tm",
+      "meaning": "Minimum air temperature",
+      "unit": "degC"
+    },
+    {
+      "name": "H",
+      "meaning": "Relative humidity",
+      "unit": "%"
+    }
+  ],
+  "label": {
+    "name": "TN",
+    "meaning": "Total nitrogen concentration in wastewater",
+    "unit": "mg/L"
+  },
+  "source": {
+    "doi": "10.3389/fenve.2026.1839957",
+    "title": "Green machine learning assisted analytics for wastewater valorisation: a case study of Melbourne, Australia",
+    "year": 2026,
+    "code_web": null,
+    "data_web": "https://doi.org/10.17632/pprkvz3vbd.1"
+  }
+}

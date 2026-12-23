@@ -1,0 +1,153 @@
+{
+  "task": "Estimate nitrous oxide (N₂O) emission flux from constructed wetlands using biochar properties, influent quality, wetland operating conditions, and concurrent pollutant removal efficiencies.",
+  "plant_description": {
+    "name": "Biochar-amended constructed wetlands",
+    "location": "Compiled from multiple studies",
+    "influent_source": "Nitrogen-containing wastewater",
+    "design_capacity": "no",
+    "daily_flow": "no",
+    "hrt": "Reported for each record in the HRT column.",
+    "process_flow": {
+      "flow1": "Inlet for nitrogen-containing wastewater",
+      "flow2": "Constructed wetland bed",
+      "flow3": "Treatment unit outlet"
+    }
+  },
+  "paper_model": "The model uses the 22 inputs in Figure 1 and fixes the TPE-XGBoost hyperparameters at the optimized values shown in Figure 3B. Continuous hyperparameter values are approximated from the red circles in the figure. Features are min–max scaled using the non-test set. Equation S7 in Text D of the supplementary information uses the squared Pearson correlation coefficient. The benchmark also calculates 1 − SSE/SST.",
+  "paper_r2": 0.919,
+  "dataset": {
+    "nontest": {
+      "sample_count": 48,
+      "path": "./task/dataset/task32/nontest.csv"
+    },
+    "test": {
+      "sample_count": 32,
+      "path": "./task/dataset/task32/test.csv"
+    },
+    "note": "The columns of Sheet3 were reconstructed from merged cells. Ranges are represented by their midpoints, and particle sizes listed as 'powder' are treated as missing. Feedstock, plant, and wetland categories are coded in ascending order starting at 1, with 0 for unrecorded values. Missing inputs are replaced with the corresponding column medians from the non-test set. The concurrent measurements ReNH, ReNO, ReTN, and ReCOD were restored. The task estimates flux using water quality measurements and cannot provide advance forecasts from influent data alone. The row_id field gives the original worksheet row number. Some high-flux observations belong to different subsets than in the paper. Eight test rows have the same inputs and target values as non-test rows with different row numbers."
+  },
+  "feature": [
+    {
+      "name": "diameter",
+      "meaning": "Biochar particle size",
+      "unit": "mm"
+    },
+    {
+      "name": "feedstock",
+      "meaning": "Biochar feedstock code",
+      "unit": "1"
+    },
+    {
+      "name": "PTem",
+      "meaning": "Pyrolysis temperature",
+      "unit": "°C"
+    },
+    {
+      "name": "PTim",
+      "meaning": "Pyrolysis duration",
+      "unit": "h"
+    },
+    {
+      "name": "SSA",
+      "meaning": "Specific surface area",
+      "unit": "m²/g"
+    },
+    {
+      "name": "BpH",
+      "meaning": "Biochar pH",
+      "unit": "1"
+    },
+    {
+      "name": "BAR",
+      "meaning": "Biochar addition ratio",
+      "unit": "1"
+    },
+    {
+      "name": "InpH",
+      "meaning": "Influent pH",
+      "unit": "1"
+    },
+    {
+      "name": "InDO",
+      "meaning": "Influent dissolved oxygen concentration",
+      "unit": "mg/L"
+    },
+    {
+      "name": "InNH",
+      "meaning": "Influent ammonia nitrogen concentration",
+      "unit": "mg/L"
+    },
+    {
+      "name": "InNO",
+      "meaning": "Influent nitrate nitrogen concentration",
+      "unit": "mg/L"
+    },
+    {
+      "name": "InCOD",
+      "meaning": "Influent chemical oxygen demand",
+      "unit": "mg/L"
+    },
+    {
+      "name": "InTN",
+      "meaning": "Influent total nitrogen concentration",
+      "unit": "mg/L"
+    },
+    {
+      "name": "InCTN",
+      "meaning": "Ratio of influent chemical oxygen demand to total nitrogen",
+      "unit": "1"
+    },
+    {
+      "name": "PlantN",
+      "meaning": "Plant code",
+      "unit": "1"
+    },
+    {
+      "name": "WetT",
+      "meaning": "Wetland process code",
+      "unit": "1"
+    },
+    {
+      "name": "HRT",
+      "meaning": "Hydraulic retention time",
+      "unit": "d"
+    },
+    {
+      "name": "Aeration",
+      "meaning": "Aeration type code",
+      "unit": "1"
+    },
+    {
+      "name": "ReNH",
+      "meaning": "Concurrent ammonia nitrogen removal efficiency",
+      "unit": "%"
+    },
+    {
+      "name": "ReNO",
+      "meaning": "Concurrent nitrate nitrogen removal efficiency",
+      "unit": "%"
+    },
+    {
+      "name": "ReTN",
+      "meaning": "Concurrent total nitrogen removal efficiency",
+      "unit": "%"
+    },
+    {
+      "name": "ReCOD",
+      "meaning": "Concurrent chemical oxygen demand removal efficiency",
+      "unit": "%"
+    }
+  ],
+  "label": {
+    "name": "N2O_flux",
+    "meaning": "Nitrous oxide emission flux",
+    "unit": "μg/(m²·h)"
+  },
+  "source": {
+    "doi": "10.1016/j.jenvman.2024.120335",
+    "title": "Tree-structured parzen estimator optimized-automated machine learning assisted by meta–analysis for predicting biochar–driven N2O mitigation effect in constructed wetlands",
+    "year": 2024,
+    "code_web": null,
+    "data_web": "https://ars.els-cdn.com/content/image/1-s2.0-S0301479724003219-mmc2.xlsx"
+  }
+}

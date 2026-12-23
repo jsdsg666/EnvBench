@@ -1,0 +1,103 @@
+{
+  "task": "Predict heavy metal removal efficiency during flocculation from the properties of chitosan-based flocculants, solution conditions, and metal ion characteristics.",
+  "plant_description": {
+    "name": "Compilation of chitosan-based flocculation experiments",
+    "location": "Compiled from multiple studies",
+    "influent_source": "Water samples containing copper, cadmium, nickel, or zinc ions",
+    "design_capacity": "no",
+    "daily_flow": "no",
+    "hrt": "no",
+    "process_flow": {
+      "flow1": "Water sample containing heavy metals",
+      "flow2": "Flocculation with a chitosan-based flocculant",
+      "flow3": "Treated water sample"
+    }
+  },
+  "paper_model": "The gradient boosting regression (GBR) model in Table 2 of Yaseen et al. (2025) covers all four metals. The supplementary table 'Final Hyperparameters' specifies 100 trees, a learning rate of 0.25, a maximum tree depth of 4, at least 5 samples per split and 1 per leaf, a log2 rule for the number of candidate features, and random seed 200. A three-cluster KMeans model is fitted to the non-test set using seed 200 and 100 initializations. Cluster membership serves as an additional input.",
+  "paper_r2": 0.92,
+  "dataset": {
+    "nontest": {
+      "path": "./task/dataset/task29/nontest.csv",
+      "sample_count": 331
+    },
+    "test": {
+      "path": "./task/dataset/task29/test.csv",
+      "sample_count": 142
+    },
+    "note": "Supplementary Tables S1 and S2 of Lu et al. (2022) were joined by flocculant ID. The original tables contain 484 experiments. Following the modeling section and supplementary Tables S2–S5 of Yaseen et al., the dataset combines 81 cadmium, 281 copper, 36 nickel, and 75 zinc experiments and excludes 11 lead experiments. The records do not form a continuous time series. Molecular weight ranges are represented by their midpoints. Missing pH values at the point of zero charge are imputed using the non-test mean alone. The row_id field gives the data row index in Table S2."
+  },
+  "feature": [
+    {
+      "name": "Mv",
+      "meaning": "Average molecular weight of the flocculant",
+      "unit": "kDa"
+    },
+    {
+      "name": "FDNH2",
+      "meaning": "Degree of amino functionalization",
+      "unit": "%"
+    },
+    {
+      "name": "FDCOOH",
+      "meaning": "Degree of carboxyl functionalization",
+      "unit": "%"
+    },
+    {
+      "name": "FDSH",
+      "meaning": "Degree of thiol functionalization",
+      "unit": "%"
+    },
+    {
+      "name": "branching_degree",
+      "meaning": "Degree of branching",
+      "unit": "%"
+    },
+    {
+      "name": "pHpzc",
+      "meaning": "pH at the point of zero charge of the flocculant",
+      "unit": "dimensionless"
+    },
+    {
+      "name": "turbidity",
+      "meaning": "Influent turbidity",
+      "unit": "NTU"
+    },
+    {
+      "name": "pHsol",
+      "meaning": "Solution pH",
+      "unit": "dimensionless"
+    },
+    {
+      "name": "C0",
+      "meaning": "Initial metal ion concentration",
+      "unit": "mg/L"
+    },
+    {
+      "name": "dosage",
+      "meaning": "Flocculant dose",
+      "unit": "mg/L"
+    },
+    {
+      "name": "electronegativity",
+      "meaning": "Electronegativity of the metal",
+      "unit": "dimensionless"
+    },
+    {
+      "name": "ionic_radius",
+      "meaning": "Metal ion radius",
+      "unit": "pm"
+    }
+  ],
+  "label": {
+    "name": "removal",
+    "meaning": "Removal efficiency for the target metal ion",
+    "unit": "%"
+  },
+  "source": {
+    "doi": "10.1021/acsomega.5c04000",
+    "title": "Chitosan-Based Flocculant Heavy Metal Removal Prediction Using Machine Learning Models",
+    "year": 2025,
+    "code_web": null,
+    "data_web": "https://ars.els-cdn.com/content/image/1-s2.0-S0144861722001448-mmc1.docx"
+  }
+}

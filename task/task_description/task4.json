@@ -1,0 +1,66 @@
+{
+  "task": "Simulate the chemical oxygen demand (COD) of the effluent from the aerobic zone of an A²/O wastewater treatment system using pH, electrical conductivity, water temperature and dissolved oxygen in the aerobic tank.",
+  "plant_description": {
+    "name": "Laboratory-scale A²/O system for simulating municipal wastewater treatment",
+    "location": "Northeastern China. The experimental aerobic tank had a volume of 87.56 L.",
+    "influent_source": "Synthetic municipal wastewater prepared with glucose, milk powder, ammonium sulfate and other ingredients.",
+    "design_capacity": "no",
+    "daily_flow": "no",
+    "hrt": "no",
+    "process_flow": {
+      "flow1": "Influent tank",
+      "flow2": "Anaerobic tank",
+      "flow3": "Anoxic tank",
+      "flow4": "Aerobic tank",
+      "flow5": "Secondary clarifier",
+      "flow6": "Effluent tank"
+    }
+  },
+  "paper_model": "The reproduction uses the random forest benchmark in Table 7 of the PLOS ONE paper. Following Equations (2) and (3), it fits min–max scalers for the predictors and COD on the non-test set and converts predictions back to the original units. The forest has 100 trees. The paper does not report a random seed, so the reproduction uses 42.",
+  "paper_r2": 0.8552,
+  "dataset": {
+    "nontest": {
+      "path": "./task/dataset/task4/nontest.csv",
+      "sample_count": 400
+    },
+    "test": {
+      "path": "./task/dataset/task4/test.csv",
+      "sample_count": 100
+    },
+    "note": "The page_1 worksheet in Supplement S1 contains 500 samples collected over 180 days. The row_id field identifies the original row and is excluded from modeling. The Pearson correlation between COD and DO is approximately −0.079 in the supplement, compared with −0.767 in Table 3 of the paper. This task retains the supplementary values and reports the published and reproduced scores separately."
+  },
+  "feature": [
+    {
+      "name": "pH",
+      "meaning": "pH in the aerobic tank",
+      "unit": "1"
+    },
+    {
+      "name": "EC",
+      "meaning": "Electrical conductivity in the aerobic tank",
+      "unit": "μS/cm"
+    },
+    {
+      "name": "T",
+      "meaning": "Water temperature in the aerobic tank",
+      "unit": "°C"
+    },
+    {
+      "name": "DO",
+      "meaning": "Dissolved oxygen concentration in the aerobic tank",
+      "unit": "mg/L"
+    }
+  ],
+  "label": {
+    "name": "COD",
+    "meaning": "Chemical oxygen demand of the effluent from the aerobic zone",
+    "unit": "mg/L"
+  },
+  "source": {
+    "doi": "10.1371/journal.pone.0305216",
+    "title": "Online soft measurement method for chemical oxygen demand based on CNN-BiLSTM-Attention algorithm",
+    "year": 2024,
+    "code_web": null,
+    "data_web": "https://journals.plos.org/plosone/article/file?type=supplementary&id=10.1371/journal.pone.0305216.s001"
+  }
+}

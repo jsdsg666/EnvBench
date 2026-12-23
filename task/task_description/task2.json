@@ -1,0 +1,79 @@
+{
+  "task": "Simulate the monthly effluent quality index (EQI) of a wastewater treatment plant using the volume treated, electricity consumption and influent pollutant concentrations for the same month.",
+  "plant_description": {
+    "name": "Municipal wastewater treatment plant in Guangdong Province",
+    "location": "Guangdong Province, China. The paper does not identify the plant by name.",
+    "influent_source": "Municipal wastewater from a service area with separate sanitary and storm sewers.",
+    "design_capacity": "50000 m³/d",
+    "daily_flow": "no",
+    "hrt": "no",
+    "process_flow": {
+      "flow1": "Plant influent",
+      "flow2": "Orbal oxidation ditch",
+      "flow3": "Radial-flow secondary clarifier",
+      "flow4": "Treated effluent"
+    }
+  },
+  "paper_model": "The authors used XGBoost regression to predict EQI. The reproduction applies min–max scaling to the 7 inputs, searches the grid in Table 2 using 5-fold cross-validation on the 50 non-test records to minimize mean squared error, and then refits the model. The model seed is 42.",
+  "paper_r2": 0.8131,
+  "dataset": {
+    "nontest": {
+      "sample_count": 50,
+      "path": "./task/dataset/task2/nontest.csv"
+    },
+    "test": {
+      "sample_count": 34,
+      "path": "./task/dataset/task2/test.csv"
+    },
+    "note": "The dataset covers 84 months from 2014 to 2020. The row_id values follow the row order on Figshare. EQI is the composite index supplied by the authors."
+  },
+  "feature": [
+    {
+      "name": "treated_volume",
+      "meaning": "Total volume treated per month",
+      "unit": "10,000 m³/month"
+    },
+    {
+      "name": "electricity",
+      "meaning": "Total monthly electricity consumption",
+      "unit": "kWh/month"
+    },
+    {
+      "name": "COD",
+      "meaning": "Influent chemical oxygen demand",
+      "unit": "mg/L"
+    },
+    {
+      "name": "BOD",
+      "meaning": "Influent biochemical oxygen demand",
+      "unit": "mg/L"
+    },
+    {
+      "name": "SS",
+      "meaning": "Influent suspended solids concentration",
+      "unit": "mg/L"
+    },
+    {
+      "name": "TN",
+      "meaning": "Influent total nitrogen concentration",
+      "unit": "mg/L"
+    },
+    {
+      "name": "TP",
+      "meaning": "Influent total phosphorus concentration",
+      "unit": "mg/L"
+    }
+  ],
+  "label": {
+    "name": "EQI",
+    "meaning": "Composite effluent quality index",
+    "unit": "mg/L"
+  },
+  "source": {
+    "doi": "10.1371/journal.pone.0325234",
+    "title": "Comparative analysis of supervised learning models for effluent quality prediction in wastewater treatment plants",
+    "year": 2025,
+    "code_web": null,
+    "data_web": "https://doi.org/10.6084/m9.figshare.28645712"
+  }
+}

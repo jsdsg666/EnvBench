@@ -1,0 +1,61 @@
+{
+  "task": "Predict the percentage of chemical oxygen demand (COD) removed from greywater using initial COD, adsorbent dose, pH, and contact time.",
+  "plant_description": {
+    "name": "Greywater treatment unit",
+    "location": "no",
+    "influent_source": "Domestic greywater",
+    "design_capacity": "no",
+    "daily_flow": "no",
+    "hrt": "no",
+    "process_flow": {
+      "flow1": "UiO-66 adsorption test apparatus"
+    }
+  },
+  "paper_model": "The 4–3–1 neural network in Supplementary Figure S5 uses a tansig hidden layer and a linear output layer. Training uses the Levenberg–Marquardt algorithm with an early stopping patience of 10 epochs, as indicated in Figure 4c. The model with the lowest validation error is selected from 10 initializations using a random seed of 42.",
+  "paper_r2": 0.971,
+  "dataset": {
+    "nontest": {
+      "sample_count": 43,
+      "path": "./task/dataset/task13/nontest.csv"
+    },
+    "test": {
+      "sample_count": 8,
+      "path": "./task/dataset/task13/test.csv"
+    },
+    "note": "The study used a 70/15/15 split for training, validation, and testing. The non-test set combines the training and validation data. The test set covers only a few experimental conditions."
+  },
+  "feature": [
+    {
+      "name": "COD0",
+      "meaning": "Initial chemical oxygen demand (COD)",
+      "unit": "ppm"
+    },
+    {
+      "name": "dose",
+      "meaning": "Adsorbent dose",
+      "unit": "ppm"
+    },
+    {
+      "name": "pH",
+      "meaning": "Solution pH",
+      "unit": "1"
+    },
+    {
+      "name": "time",
+      "meaning": "Contact time",
+      "unit": "h"
+    }
+  ],
+  "label": {
+    "name": "COD_removal",
+    "meaning": "COD removal efficiency",
+    "unit": "%"
+  },
+  "source": {
+    "doi": "10.1038/s41598-026-48174-2",
+    "title": "Optimization of greywater treatment using UiO-66 nanomaterial: artificial neural network modeling",
+    "year": 2026,
+    "code_web": null,
+    "data_web": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13233985.1/41598_2026_48174_MOESM1_ESM.docx"
+  }
+}

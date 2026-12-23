@@ -1,0 +1,61 @@
+{
+  "task": "Predict cefixime removal efficiency using influent quality, reaction time and catalyst dose.",
+  "plant_description": {
+    "name": "WO₃/Co-ZIF treatment unit",
+    "location": "no",
+    "influent_source": "Synthetic wastewater containing cefixime",
+    "design_capacity": "no",
+    "daily_flow": "no",
+    "hrt": "no",
+    "process_flow": {
+      "flow1": "Catalytic reactor"
+    }
+  },
+  "paper_model": "The reproduction uses the paper's LinearSVR model and standardizes both the predictors and the target. The paper does not report C or ε, so both are selected by five-fold cross-validation using only the non-test set.",
+  "paper_r2": 0.98,
+  "dataset": {
+    "nontest": {
+      "sample_count": 31,
+      "path": "./task/dataset/task12/nontest.csv"
+    },
+    "test": {
+      "sample_count": 8,
+      "path": "./task/dataset/task12/test.csv"
+    },
+    "note": "The supplementary material contains 39 experiments. The existing RSM, ANN and SVM predictions are excluded."
+  },
+  "feature": [
+    {
+      "name": "initial",
+      "meaning": "Initial cefixime concentration",
+      "unit": "mg/L"
+    },
+    {
+      "name": "pH",
+      "meaning": "Solution pH",
+      "unit": "1"
+    },
+    {
+      "name": "time",
+      "meaning": "Reaction time",
+      "unit": "min"
+    },
+    {
+      "name": "dose",
+      "meaning": "Catalyst dose",
+      "unit": "g/L"
+    }
+  ],
+  "label": {
+    "name": "removal",
+    "meaning": "Measured cefixime removal efficiency",
+    "unit": "%"
+  },
+  "source": {
+    "doi": "10.1038/s41598-024-64790-2",
+    "title": "Cefixime removal via WO3/Co-ZIF nanocomposite using machine learning methods",
+    "year": 2024,
+    "code_web": null,
+    "data_web": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11180210.1/41598_2024_64790_MOESM1_ESM.docx"
+  }
+}

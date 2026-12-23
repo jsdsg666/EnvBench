@@ -1,0 +1,73 @@
+{
+  "task": "Predict the fraction of total iron removed by constructed wetlands treating acid mine drainage using influent quality, days of operation and wetland height.",
+  "plant_description": {
+    "name": "Five subsurface-flow constructed wetlands",
+    "location": "Kunming, China, and Assam, India",
+    "influent_source": "Acid mine drainage",
+    "design_capacity": "no",
+    "daily_flow": "no",
+    "hrt": "Both wetlands in Kunming had a hydraulic retention time of 1 d. In Assam, one wetland had a retention time of 7 d and the other two operated at various hydraulic loading rates.",
+    "process_flow": {
+      "flow1": "Acid mine drainage inlet",
+      "flow2": "Vertical or horizontal subsurface-flow wetland bed",
+      "flow3": "Wetland outlet"
+    }
+  },
+  "paper_model": "Zhang et al. used XGBoost with the six inputs in feature set C to predict total iron removal efficiency. Table S4 specifies 100 trees, a maximum depth of 5 and a learning rate of 0.1. The reproduction uses full_dataset.xlsx from the authors' repository and feature set C. The standardization parameters for the inputs and target are estimated from the training set.",
+  "paper_r2": 0.92,
+  "dataset": {
+    "nontest": {
+      "sample_count": 283,
+      "path": "./task/dataset/task3/nontest.csv"
+    },
+    "test": {
+      "sample_count": 71,
+      "path": "./task/dataset/task3/test.csv"
+    },
+    "note": "The file data/full_dataset.xlsx at commit 97c1aca in the authors' repository contains 354 records. TFe (%) is expressed as a fraction, and row_id starts at 1. Imputation in the published dataset preceded the split and may have used concurrent effluent measurements. This task is intended only for retrospective reproduction of the study."
+  },
+  "feature": [
+    {
+      "name": "i_pH",
+      "meaning": "Influent pH",
+      "unit": "1"
+    },
+    {
+      "name": "i_COD",
+      "meaning": "Influent chemical oxygen demand",
+      "unit": "mg/L"
+    },
+    {
+      "name": "day",
+      "meaning": "Days of wetland operation",
+      "unit": "d"
+    },
+    {
+      "name": "i_EC",
+      "meaning": "Influent electrical conductivity",
+      "unit": "mS/m"
+    },
+    {
+      "name": "height",
+      "meaning": "Wetland height",
+      "unit": "m"
+    },
+    {
+      "name": "i_acidity",
+      "meaning": "Influent acidity",
+      "unit": "mg/L"
+    }
+  ],
+  "label": {
+    "name": "TFe (%)",
+    "meaning": "Total iron removal efficiency, calculated as 1 minus the ratio of effluent to influent total iron concentration",
+    "unit": "1"
+  },
+  "source": {
+    "doi": "10.1016/j.psep.2025.107850",
+    "title": "Critical operational parameters for metal removal efficiency in acid mine drainage treated by constructed wetlands: An explainable machine learning approach",
+    "year": 2025,
+    "code_web": "https://github.com/twelveminusone/ML-AMD-CWs",
+    "data_web": "https://github.com/twelveminusone/ML-AMD-CWs/tree/97c1aca772562ac97999eb5336554c99923ca532/data"
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "task": "Predict the percentage of tetracycline degraded using catalyst properties, catalyst dose and reaction conditions.",
+  "plant_description": {
+    "name": "Compilation of photocatalysis experiments with metal–organic frameworks",
+    "location": "no",
+    "influent_source": "Synthetic wastewater containing tetracycline",
+    "design_capacity": "no",
+    "daily_flow": "no",
+    "hrt": "no",
+    "process_flow": {
+      "flow1": "Photocatalytic reactor"
+    }
+  },
+  "paper_model": "The authors used Gaussian process regression with a Matérn kernel but did not report all kernel parameters. The reproduction sets ν = 1.5, estimates standardization parameters from the non-test set and maximizes the marginal likelihood to estimate a length scale for each input dimension, the amplitude and the noise level.",
+  "paper_r2": 0.981,
+  "dataset": {
+    "nontest": {
+      "path": "./task/dataset/task5/nontest.csv",
+      "sample_count": 299
+    },
+    "test": {
+      "path": "./task/dataset/task5/test.csv",
+      "sample_count": 75
+    },
+    "note": "The dataset combines 374 records from 10 experimental studies. Row numbers follow the order in the source table. The evaluation measures interpolation within the treatment unit. Transfer across materials was not tested."
+  },
+  "feature": [
+    {
+      "name": "surface_area",
+      "meaning": "Specific surface area",
+      "unit": "m²/g"
+    },
+    {
+      "name": "pore_volume",
+      "meaning": "Pore volume",
+      "unit": "cm³/g"
+    },
+    {
+      "name": "catalyst_dose",
+      "meaning": "Catalyst dose",
+      "unit": "g/L"
+    },
+    {
+      "name": "tc_in",
+      "meaning": "Initial tetracycline concentration",
+      "unit": "mg/L"
+    },
+    {
+      "name": "time",
+      "meaning": "Irradiation time",
+      "unit": "min"
+    },
+    {
+      "name": "pH",
+      "meaning": "Solution pH",
+      "unit": "1"
+    }
+  ],
+  "label": {
+    "name": "tc_degradation",
+    "meaning": "Percentage of tetracycline degraded",
+    "unit": "%"
+  },
+  "source": {
+    "doi": "10.1038/s41598-022-10563-8",
+    "title": "An insight into tetracycline photocatalytic degradation by MOFs using the artificial intelligence technique",
+    "year": 2022,
+    "code_web": null,
+    "data_web": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41598-022-10563-8/MediaObjects/41598_2022_10563_MOESM1_ESM.xlsx"
+  }
+}

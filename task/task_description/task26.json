@@ -1,0 +1,156 @@
+{
+  "task": "Predict the percentage of rhodamine B degraded from catalyst properties, illumination, water quality, and reaction conditions.",
+  "plant_description": {
+    "name": "Zinc oxide photocatalytic reactor",
+    "location": "no",
+    "influent_source": "Water samples containing rhodamine B",
+    "design_capacity": "no",
+    "daily_flow": "no",
+    "hrt": "no",
+    "process_flow": {
+      "flow1": "Photocatalytic treatment with doped zinc oxide"
+    }
+  },
+  "paper_model": "The eight properties in Table S1 replace the dopant identity. Integer encoding of the element category and light source follows Section 2.4, giving 23 inputs in total. Continuous inputs are min–max scaled using the non-test set. The CatBoost model in Table S2 uses 32 bin borders, a tree depth of 6, 200 iterations, an L2 leaf regularization coefficient of 1, a learning rate of 0.2, and a fixed random seed of 42. The model fits degradation as a fraction and converts predictions back to percentages.",
+  "paper_r2": 0.96,
+  "dataset": {
+    "nontest": {
+      "sample_count": 633,
+      "path": "./task/dataset/task26/nontest.csv"
+    },
+    "test": {
+      "sample_count": 272,
+      "path": "./task/dataset/task26/test.csv"
+    },
+    "note": "Sheet1 of the authors' workbook contains 905 records. The row_id field gives the original worksheet row number. Degradation is recorded as a percentage. Encoding follows Section 2.4. Missing reaction temperatures are set to 25 °C and missing pH values to 7. Both wavelength columns are complete. Other missing values are replaced with the corresponding column means from the non-test set. The paper does not specify how to encode undoped samples. For the 131 undoped samples, the category is −1 and all other element properties are 0. Three test rows have the same inputs and target values as non-test rows with different row numbers."
+  },
+  "feature": [
+    {
+      "name": "category",
+      "meaning": "Dopant category (−1 = undoped, 0 = transition metal, 1 = alkaline earth metal, 2 = lanthanide, 3 = post-transition metal, 4 = metalloid, 5 = alkali metal, 6 = nonmetal)",
+      "unit": "1"
+    },
+    {
+      "name": "period",
+      "meaning": "Period in the periodic table",
+      "unit": "1"
+    },
+    {
+      "name": "group",
+      "meaning": "Group in the periodic table",
+      "unit": "1"
+    },
+    {
+      "name": "electronegativity",
+      "meaning": "Electronegativity",
+      "unit": "1"
+    },
+    {
+      "name": "radius",
+      "meaning": "Atomic radius",
+      "unit": "nm"
+    },
+    {
+      "name": "potential",
+      "meaning": "Redox potential",
+      "unit": "V"
+    },
+    {
+      "name": "ionization",
+      "meaning": "Ionization energy",
+      "unit": "eV"
+    },
+    {
+      "name": "mass",
+      "meaning": "Molar mass of the element",
+      "unit": "g/mol"
+    },
+    {
+      "name": "crystal",
+      "meaning": "Crystallite size",
+      "unit": "nm"
+    },
+    {
+      "name": "area",
+      "meaning": "Specific surface area",
+      "unit": "m²/g"
+    },
+    {
+      "name": "gap",
+      "meaning": "Band gap",
+      "unit": "eV"
+    },
+    {
+      "name": "doping",
+      "meaning": "Dopant concentration",
+      "unit": "mol%"
+    },
+    {
+      "name": "catalyst",
+      "meaning": "Catalyst concentration",
+      "unit": "mg/L"
+    },
+    {
+      "name": "pollutant",
+      "meaning": "Initial pollutant concentration",
+      "unit": "mg/L"
+    },
+    {
+      "name": "calc_T",
+      "meaning": "Calcination temperature",
+      "unit": "℃"
+    },
+    {
+      "name": "calc_h",
+      "meaning": "Calcination time",
+      "unit": "h"
+    },
+    {
+      "name": "pH",
+      "meaning": "Initial pH",
+      "unit": "1"
+    },
+    {
+      "name": "temp",
+      "meaning": "Reaction temperature",
+      "unit": "℃"
+    },
+    {
+      "name": "light",
+      "meaning": "Light source (0 = darkness, 1 = ultraviolet light, 2 = visible light, 3 = sunlight, 4 = simulated sunlight)",
+      "unit": "1"
+    },
+    {
+      "name": "power",
+      "meaning": "Light source power",
+      "unit": "W"
+    },
+    {
+      "name": "wave_min",
+      "meaning": "Minimum wavelength",
+      "unit": "nm"
+    },
+    {
+      "name": "wave_max",
+      "meaning": "Maximum wavelength",
+      "unit": "nm"
+    },
+    {
+      "name": "time",
+      "meaning": "Reaction time",
+      "unit": "min"
+    }
+  ],
+  "label": {
+    "name": "degradation",
+    "meaning": "Percentage of rhodamine B degraded",
+    "unit": "%"
+  },
+  "source": {
+    "doi": "10.1016/j.eti.2025.104425",
+    "title": "Machine learning-assisted ZnO-doped photocatalytic degradation of rhodamine B: Prediction, analysis, and optimization",
+    "year": 2025,
+    "code_web": null,
+    "data_web": "https://ars.els-cdn.com/content/image/1-s2.0-S2352186425004110-mmc1.xlsx"
+  }
+}

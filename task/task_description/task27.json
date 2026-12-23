@@ -1,0 +1,98 @@
+{
+  "task": "Estimate total nitrogen removal efficiency in constructed wetlands from operating conditions, the influent carbon-to-nitrogen ratio, microplastic exposure characteristics, and concurrent nitrate nitrogen and ammonia nitrogen removal efficiencies.",
+  "plant_description": {
+    "name": "Constructed wetlands exposed to microplastics",
+    "location": "Compiled from multiple studies",
+    "influent_source": "Wastewater containing microplastics",
+    "design_capacity": "no",
+    "daily_flow": "no",
+    "hrt": "Reported for each record in the HRT column.",
+    "process_flow": {
+      "flow1": "Inlet for wastewater containing microplastics",
+      "flow2": "Constructed wetland bed",
+      "flow3": "Treatment unit outlet"
+    }
+  },
+  "paper_model": "The random forest model for total nitrogen removal efficiency in Figure 5b uses 11 inputs. Table S4 specifies 450 trees and 3 candidate features per split.",
+  "paper_r2": 0.9505,
+  "dataset": {
+    "nontest": {
+      "sample_count": 1201,
+      "path": "./task/dataset/task27/nontest.csv"
+    },
+    "test": {
+      "sample_count": 301,
+      "path": "./task/dataset/task27/test.csv"
+    },
+    "note": "The dataset retains the 1,502 records with a reported TN value for the microplastic treatment group (Xe) in 'Water removal efficiency'. The estimate is retrospective because it uses nitrate nitrogen and ammonia nitrogen removal efficiencies from the same batch. Particle size is represented by the midpoint of a range or the mean of two sizes. Polymer, wetland, and plant categories are coded in ascending order starting at 1, with 0 for unrecorded values. Missing numerical values are replaced with the corresponding column medians from the non-test set. The row_id field gives the original worksheet row number."
+  },
+  "feature": [
+    {
+      "name": "concentration",
+      "meaning": "Microplastic concentration",
+      "unit": "μg/L"
+    },
+    {
+      "name": "polymer",
+      "meaning": "Polymer type code",
+      "unit": "1"
+    },
+    {
+      "name": "size",
+      "meaning": "Microplastic particle size",
+      "unit": "μm"
+    },
+    {
+      "name": "frequency",
+      "meaning": "Microplastic dosing frequency",
+      "unit": "doses/day"
+    },
+    {
+      "name": "cn_in",
+      "meaning": "Influent carbon-to-nitrogen ratio",
+      "unit": "1"
+    },
+    {
+      "name": "wetland",
+      "meaning": "Wetland type code",
+      "unit": "1"
+    },
+    {
+      "name": "plant",
+      "meaning": "Plant type code",
+      "unit": "1"
+    },
+    {
+      "name": "HRT",
+      "meaning": "Hydraulic retention time",
+      "unit": "d"
+    },
+    {
+      "name": "exposure",
+      "meaning": "Exposure duration",
+      "unit": "d"
+    },
+    {
+      "name": "NO3_removal",
+      "meaning": "Concurrent nitrate nitrogen removal efficiency",
+      "unit": "%"
+    },
+    {
+      "name": "NH4_removal",
+      "meaning": "Concurrent ammonia nitrogen removal efficiency",
+      "unit": "%"
+    }
+  ],
+  "label": {
+    "name": "TN_removal",
+    "meaning": "Total nitrogen removal efficiency in the microplastic treatment group",
+    "unit": "%"
+  },
+  "source": {
+    "doi": "10.1016/j.envres.2026.123965",
+    "title": "Machine learning-enabled meta-analysis reveals the effect of microplastics on nitrogen removal performance in constructed wetlands and its potential mechanisms",
+    "year": 2026,
+    "code_web": null,
+    "data_web": "https://ars.els-cdn.com/content/image/1-s2.0-S0013935126002938-mmc1.xlsx"
+  }
+}

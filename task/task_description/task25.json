@@ -1,0 +1,1361 @@
+{
+  "task": "Predict the percentage of pesticide degraded during ozonation from the pesticide's molecular structure, reaction conditions, and water quality.",
+  "plant_description": {
+    "name": "Compilation of experimental data on ozonation",
+    "location": "no",
+    "influent_source": "Water samples containing pesticides",
+    "design_capacity": "no",
+    "daily_flow": "no",
+    "hrt": "no",
+    "process_flow": {
+      "flow1": "Ozonation"
+    }
+  },
+  "paper_model": "The study used binary Morgan fingerprints with an XGBoost regression model (XGBoost-OZ). The model uses the hyperparameter values listed in the corresponding row of Table S2.",
+  "paper_r2": 0.969,
+  "dataset": {
+    "nontest": {
+      "path": "./task/dataset/task25/nontest.csv",
+      "sample_count": 1056
+    },
+    "test": {
+      "path": "./task/dataset/task25/test.csv",
+      "sample_count": 264
+    },
+    "note": "The dataset includes all 1,320 rows from worksheet B-MF-OZ in the supplementary workbook. Measurements below 0% or above 100% remain unchanged. The three oxidation processes were studied in separate experiments. To avoid counting any experiment twice, the dataset excludes the corresponding records encoded with count-based fingerprints. The row counts follow the workbook, whose total differs from the one in the caption of Table S1."
+  },
+  "feature": [
+    {
+      "name": "fp1",
+      "meaning": "Bit 1 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp2",
+      "meaning": "Bit 2 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp3",
+      "meaning": "Bit 3 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp4",
+      "meaning": "Bit 4 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp5",
+      "meaning": "Bit 5 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp6",
+      "meaning": "Bit 6 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp7",
+      "meaning": "Bit 7 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp8",
+      "meaning": "Bit 8 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp9",
+      "meaning": "Bit 9 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp10",
+      "meaning": "Bit 10 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp11",
+      "meaning": "Bit 11 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp12",
+      "meaning": "Bit 12 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp13",
+      "meaning": "Bit 13 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp14",
+      "meaning": "Bit 14 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp15",
+      "meaning": "Bit 15 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp16",
+      "meaning": "Bit 16 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp17",
+      "meaning": "Bit 17 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp18",
+      "meaning": "Bit 18 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp19",
+      "meaning": "Bit 19 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp20",
+      "meaning": "Bit 20 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp21",
+      "meaning": "Bit 21 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp22",
+      "meaning": "Bit 22 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp23",
+      "meaning": "Bit 23 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp24",
+      "meaning": "Bit 24 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp25",
+      "meaning": "Bit 25 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp26",
+      "meaning": "Bit 26 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp27",
+      "meaning": "Bit 27 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp28",
+      "meaning": "Bit 28 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp29",
+      "meaning": "Bit 29 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp30",
+      "meaning": "Bit 30 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp31",
+      "meaning": "Bit 31 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp32",
+      "meaning": "Bit 32 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp33",
+      "meaning": "Bit 33 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp34",
+      "meaning": "Bit 34 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp35",
+      "meaning": "Bit 35 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp36",
+      "meaning": "Bit 36 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp37",
+      "meaning": "Bit 37 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp38",
+      "meaning": "Bit 38 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp39",
+      "meaning": "Bit 39 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp40",
+      "meaning": "Bit 40 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp41",
+      "meaning": "Bit 41 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp42",
+      "meaning": "Bit 42 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp43",
+      "meaning": "Bit 43 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp44",
+      "meaning": "Bit 44 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp45",
+      "meaning": "Bit 45 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp46",
+      "meaning": "Bit 46 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp47",
+      "meaning": "Bit 47 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp48",
+      "meaning": "Bit 48 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp49",
+      "meaning": "Bit 49 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp50",
+      "meaning": "Bit 50 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp51",
+      "meaning": "Bit 51 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp52",
+      "meaning": "Bit 52 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp53",
+      "meaning": "Bit 53 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp54",
+      "meaning": "Bit 54 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp55",
+      "meaning": "Bit 55 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp56",
+      "meaning": "Bit 56 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp57",
+      "meaning": "Bit 57 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp58",
+      "meaning": "Bit 58 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp59",
+      "meaning": "Bit 59 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp60",
+      "meaning": "Bit 60 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp61",
+      "meaning": "Bit 61 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp62",
+      "meaning": "Bit 62 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp63",
+      "meaning": "Bit 63 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp64",
+      "meaning": "Bit 64 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp65",
+      "meaning": "Bit 65 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp66",
+      "meaning": "Bit 66 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp67",
+      "meaning": "Bit 67 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp68",
+      "meaning": "Bit 68 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp69",
+      "meaning": "Bit 69 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp70",
+      "meaning": "Bit 70 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp71",
+      "meaning": "Bit 71 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp72",
+      "meaning": "Bit 72 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp73",
+      "meaning": "Bit 73 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp74",
+      "meaning": "Bit 74 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp75",
+      "meaning": "Bit 75 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp76",
+      "meaning": "Bit 76 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp77",
+      "meaning": "Bit 77 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp78",
+      "meaning": "Bit 78 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp79",
+      "meaning": "Bit 79 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp80",
+      "meaning": "Bit 80 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp81",
+      "meaning": "Bit 81 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp82",
+      "meaning": "Bit 82 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp83",
+      "meaning": "Bit 83 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp84",
+      "meaning": "Bit 84 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp85",
+      "meaning": "Bit 85 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp86",
+      "meaning": "Bit 86 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp87",
+      "meaning": "Bit 87 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp88",
+      "meaning": "Bit 88 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp89",
+      "meaning": "Bit 89 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp90",
+      "meaning": "Bit 90 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp91",
+      "meaning": "Bit 91 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp92",
+      "meaning": "Bit 92 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp93",
+      "meaning": "Bit 93 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp94",
+      "meaning": "Bit 94 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp95",
+      "meaning": "Bit 95 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp96",
+      "meaning": "Bit 96 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp97",
+      "meaning": "Bit 97 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp98",
+      "meaning": "Bit 98 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp99",
+      "meaning": "Bit 99 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp100",
+      "meaning": "Bit 100 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp101",
+      "meaning": "Bit 101 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp102",
+      "meaning": "Bit 102 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp103",
+      "meaning": "Bit 103 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp104",
+      "meaning": "Bit 104 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp105",
+      "meaning": "Bit 105 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp106",
+      "meaning": "Bit 106 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp107",
+      "meaning": "Bit 107 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp108",
+      "meaning": "Bit 108 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp109",
+      "meaning": "Bit 109 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp110",
+      "meaning": "Bit 110 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp111",
+      "meaning": "Bit 111 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp112",
+      "meaning": "Bit 112 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp113",
+      "meaning": "Bit 113 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp114",
+      "meaning": "Bit 114 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp115",
+      "meaning": "Bit 115 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp116",
+      "meaning": "Bit 116 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp117",
+      "meaning": "Bit 117 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp118",
+      "meaning": "Bit 118 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp119",
+      "meaning": "Bit 119 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp120",
+      "meaning": "Bit 120 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp121",
+      "meaning": "Bit 121 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp122",
+      "meaning": "Bit 122 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp123",
+      "meaning": "Bit 123 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp124",
+      "meaning": "Bit 124 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp125",
+      "meaning": "Bit 125 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp126",
+      "meaning": "Bit 126 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp127",
+      "meaning": "Bit 127 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp128",
+      "meaning": "Bit 128 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp129",
+      "meaning": "Bit 129 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp130",
+      "meaning": "Bit 130 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp131",
+      "meaning": "Bit 131 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp132",
+      "meaning": "Bit 132 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp133",
+      "meaning": "Bit 133 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp134",
+      "meaning": "Bit 134 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp135",
+      "meaning": "Bit 135 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp136",
+      "meaning": "Bit 136 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp137",
+      "meaning": "Bit 137 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp138",
+      "meaning": "Bit 138 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp139",
+      "meaning": "Bit 139 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp140",
+      "meaning": "Bit 140 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp141",
+      "meaning": "Bit 141 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp142",
+      "meaning": "Bit 142 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp143",
+      "meaning": "Bit 143 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp144",
+      "meaning": "Bit 144 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp145",
+      "meaning": "Bit 145 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp146",
+      "meaning": "Bit 146 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp147",
+      "meaning": "Bit 147 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp148",
+      "meaning": "Bit 148 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp149",
+      "meaning": "Bit 149 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp150",
+      "meaning": "Bit 150 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp151",
+      "meaning": "Bit 151 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp152",
+      "meaning": "Bit 152 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp153",
+      "meaning": "Bit 153 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp154",
+      "meaning": "Bit 154 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp155",
+      "meaning": "Bit 155 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp156",
+      "meaning": "Bit 156 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp157",
+      "meaning": "Bit 157 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp158",
+      "meaning": "Bit 158 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp159",
+      "meaning": "Bit 159 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp160",
+      "meaning": "Bit 160 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp161",
+      "meaning": "Bit 161 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp162",
+      "meaning": "Bit 162 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp163",
+      "meaning": "Bit 163 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp164",
+      "meaning": "Bit 164 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp165",
+      "meaning": "Bit 165 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp166",
+      "meaning": "Bit 166 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp167",
+      "meaning": "Bit 167 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp168",
+      "meaning": "Bit 168 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp169",
+      "meaning": "Bit 169 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp170",
+      "meaning": "Bit 170 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp171",
+      "meaning": "Bit 171 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp172",
+      "meaning": "Bit 172 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp173",
+      "meaning": "Bit 173 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp174",
+      "meaning": "Bit 174 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp175",
+      "meaning": "Bit 175 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp176",
+      "meaning": "Bit 176 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp177",
+      "meaning": "Bit 177 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp178",
+      "meaning": "Bit 178 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp179",
+      "meaning": "Bit 179 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp180",
+      "meaning": "Bit 180 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp181",
+      "meaning": "Bit 181 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp182",
+      "meaning": "Bit 182 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp183",
+      "meaning": "Bit 183 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp184",
+      "meaning": "Bit 184 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp185",
+      "meaning": "Bit 185 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp186",
+      "meaning": "Bit 186 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp187",
+      "meaning": "Bit 187 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp188",
+      "meaning": "Bit 188 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp189",
+      "meaning": "Bit 189 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp190",
+      "meaning": "Bit 190 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp191",
+      "meaning": "Bit 191 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp192",
+      "meaning": "Bit 192 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp193",
+      "meaning": "Bit 193 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp194",
+      "meaning": "Bit 194 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp195",
+      "meaning": "Bit 195 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp196",
+      "meaning": "Bit 196 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp197",
+      "meaning": "Bit 197 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp198",
+      "meaning": "Bit 198 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp199",
+      "meaning": "Bit 199 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp200",
+      "meaning": "Bit 200 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp201",
+      "meaning": "Bit 201 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp202",
+      "meaning": "Bit 202 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp203",
+      "meaning": "Bit 203 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp204",
+      "meaning": "Bit 204 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp205",
+      "meaning": "Bit 205 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp206",
+      "meaning": "Bit 206 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp207",
+      "meaning": "Bit 207 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp208",
+      "meaning": "Bit 208 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp209",
+      "meaning": "Bit 209 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp210",
+      "meaning": "Bit 210 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp211",
+      "meaning": "Bit 211 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp212",
+      "meaning": "Bit 212 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp213",
+      "meaning": "Bit 213 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp214",
+      "meaning": "Bit 214 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp215",
+      "meaning": "Bit 215 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp216",
+      "meaning": "Bit 216 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp217",
+      "meaning": "Bit 217 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp218",
+      "meaning": "Bit 218 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp219",
+      "meaning": "Bit 219 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp220",
+      "meaning": "Bit 220 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp221",
+      "meaning": "Bit 221 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp222",
+      "meaning": "Bit 222 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp223",
+      "meaning": "Bit 223 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp224",
+      "meaning": "Bit 224 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp225",
+      "meaning": "Bit 225 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp226",
+      "meaning": "Bit 226 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp227",
+      "meaning": "Bit 227 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp228",
+      "meaning": "Bit 228 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp229",
+      "meaning": "Bit 229 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp230",
+      "meaning": "Bit 230 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp231",
+      "meaning": "Bit 231 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp232",
+      "meaning": "Bit 232 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp233",
+      "meaning": "Bit 233 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp234",
+      "meaning": "Bit 234 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp235",
+      "meaning": "Bit 235 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp236",
+      "meaning": "Bit 236 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp237",
+      "meaning": "Bit 237 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp238",
+      "meaning": "Bit 238 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp239",
+      "meaning": "Bit 239 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp240",
+      "meaning": "Bit 240 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp241",
+      "meaning": "Bit 241 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp242",
+      "meaning": "Bit 242 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp243",
+      "meaning": "Bit 243 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp244",
+      "meaning": "Bit 244 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp245",
+      "meaning": "Bit 245 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp246",
+      "meaning": "Bit 246 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp247",
+      "meaning": "Bit 247 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp248",
+      "meaning": "Bit 248 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp249",
+      "meaning": "Bit 249 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp250",
+      "meaning": "Bit 250 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp251",
+      "meaning": "Bit 251 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp252",
+      "meaning": "Bit 252 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp253",
+      "meaning": "Bit 253 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp254",
+      "meaning": "Bit 254 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp255",
+      "meaning": "Bit 255 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "fp256",
+      "meaning": "Bit 256 of the binary Morgan fingerprint",
+      "unit": "1"
+    },
+    {
+      "name": "C0",
+      "meaning": "Initial pesticide concentration",
+      "unit": "μmol/L"
+    },
+    {
+      "name": "Time",
+      "meaning": "Reaction time",
+      "unit": "min"
+    },
+    {
+      "name": "pH",
+      "meaning": "Initial pH",
+      "unit": "1"
+    },
+    {
+      "name": "Temp",
+      "meaning": "Reaction temperature",
+      "unit": "℃"
+    },
+    {
+      "name": "H2O2",
+      "meaning": "Hydrogen peroxide concentration",
+      "unit": "mmol/L"
+    },
+    {
+      "name": "Fe2",
+      "meaning": "Iron(II) concentration",
+      "unit": "mmol/L"
+    },
+    {
+      "name": "O3",
+      "meaning": "Ozone dosing rate",
+      "unit": "mg/min"
+    },
+    {
+      "name": "UV_dose",
+      "meaning": "UV irradiation dose",
+      "unit": "mJ/cm²"
+    }
+  ],
+  "label": {
+    "name": "removal",
+    "meaning": "Pesticide degradation efficiency",
+    "unit": "%"
+  },
+  "source": {
+    "doi": "10.1016/j.envres.2025.121548",
+    "title": "Evaluating degradation efficiency of pesticides by persulfate, Fenton, and ozonation oxidation processes with machine learning",
+    "year": 2025,
+    "code_web": null,
+    "data_web": "https://ars.els-cdn.com/content/image/1-s2.0-S0013935125007996-mmc2.xlsx"
+  }
+}

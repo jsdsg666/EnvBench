@@ -1,0 +1,104 @@
+{
+  "task": "Predict the five-day biochemical oxygen demand (BOD₅) of the effluent from each treatment stage using influent quality, influent flow, water temperature, time variables and treatment stage.",
+  "plant_description": {
+    "name": "Ismailia Sewage Treatment Plant (ISTP)",
+    "location": "Near the village of Serabioum in Ismailia Governorate, Egypt, approximately 12 km south-southwest of the city of Ismailia (30.486° N, 32.247° E).",
+    "influent_source": "Municipal wastewater from the city of Ismailia. The source data do not specify the proportions of domestic and industrial wastewater.",
+    "design_capacity": "90,000 m³/d during the 2000–2008 monitoring period",
+    "daily_flow": "90,645.14 m³/d (mean influent flow over 2,737 monitoring days in 2000–2008)",
+    "hrt": "no",
+    "process_flow": {
+      "flow1": "Plant inlet system",
+      "flow2": "Influent pumping station",
+      "flow3": "Parshall flume",
+      "flow4": "Screens",
+      "flow5": "Scum removal unit",
+      "flow6": "Grit chamber",
+      "flow7": "Stage 1 aerated lagoon",
+      "flow8": "Stage 2 facultative pond",
+      "flow9": "Stage 3 maturation pond"
+    }
+  },
+  "paper_model": "The authors used XGBoost regression to predict effluent BOD₅ at three treatment stages, with the stage number (Stage) as a predictor. They used Bayesian optimization to select hyperparameters and three-fold rolling-origin validation to evaluate predictive performance.",
+  "paper_r2": 0.449,
+  "source": {
+    "doi": "10.1016/j.jenvman.2026.130281",
+    "title": "Interpretable machine learning and rolling-origin validation identify two distinct control and predictability regimes in full-scale aerated lagoon performance",
+    "year": 2026,
+    "code_web": null,
+    "data_web": "https://doi.org/10.17632/bzppxc3ddx.1"
+  },
+  "dataset": {
+    "nontest": {
+      "sample_count": 6294,
+      "path": "./task/dataset/task1/nontest.csv"
+    },
+    "test": {
+      "sample_count": 1917,
+      "path": "./task/dataset/task1/test.csv"
+    },
+    "note": "The dataset covers 2,737 monitoring days, with three treatment stages per day. nontest.csv covers 2000–2005 and test.csv covers 2006–2008. Expand the training window before each successive test year. Align rows by DateSerial and Stage, use ln(Coliform_inf) as an input and predict only BOD5_eff."
+  },
+  "feature": [
+    {
+      "name": "BOD5_inf",
+      "meaning": "Five-day biochemical oxygen demand of the influent",
+      "unit": "mg/L"
+    },
+    {
+      "name": "TSS_inf",
+      "meaning": "Influent total suspended solids concentration",
+      "unit": "mg/L"
+    },
+    {
+      "name": "Coliform_inf",
+      "meaning": "Influent fecal coliform concentration",
+      "unit": "MPN/100mL"
+    },
+    {
+      "name": "Temp",
+      "meaning": "Water temperature measured during operation",
+      "unit": "degC"
+    },
+    {
+      "name": "Flow",
+      "meaning": "Daily influent volume for the entire plant",
+      "unit": "m3/d"
+    },
+    {
+      "name": "pH_inf",
+      "meaning": "Influent pH",
+      "unit": "1"
+    },
+    {
+      "name": "VSS_inf",
+      "meaning": "Influent volatile suspended solids concentration",
+      "unit": "mg/L"
+    },
+    {
+      "name": "DO_inf",
+      "meaning": "Influent dissolved oxygen concentration",
+      "unit": "mg/L"
+    },
+    {
+      "name": "WeekDay",
+      "meaning": "Day of the week as coded in the source data (1–7)",
+      "unit": "1"
+    },
+    {
+      "name": "DateSerial",
+      "meaning": "Excel date serial number (origin 1899-12-30)",
+      "unit": "d"
+    },
+    {
+      "name": "Stage",
+      "meaning": "Treatment stage (1 = aerated lagoon, 2 = facultative pond, 3 = maturation pond)",
+      "unit": "1"
+    }
+  ],
+  "label": {
+    "name": "BOD5_eff",
+    "meaning": "Five-day biochemical oxygen demand of the effluent from the specified treatment stage",
+    "unit": "mg/L"
+  }
+}

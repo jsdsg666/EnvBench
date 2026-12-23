@@ -1,0 +1,187 @@
+{
+  "task": "Simulate the current effluent total nitrogen concentration at a wastewater treatment plant using current influent quality, influent and effluent total nitrogen concentrations from the previous 10 observations, and the mean effluent total nitrogen concentration over those observations.",
+  "plant_description": {
+    "name": "Sombor Municipal Wastewater Treatment Plant",
+    "location": "Autonomous Province of Vojvodina, northern Serbia",
+    "influent_source": "Wastewater collected by the municipal sewer system",
+    "design_capacity": "9,300 m³/d (18,000 population equivalents)",
+    "daily_flow": "9,739.8 m³/d (mean over 1,017 monitoring days)",
+    "hrt": "no",
+    "process_flow": {
+      "flow1": "Influent pumping station",
+      "flow2": "Mechanical screens",
+      "flow3": "Grit and grease removal",
+      "flow4": "Primary clarifier",
+      "flow5": "Activated sludge aeration tank",
+      "flow6": "Secondary clarifier",
+      "flow7": "Discharge of treated effluent to the Danube–Tisa–Danube Canal"
+    }
+  },
+  "paper_model": "The model uses the paper's ordinary least squares linear regression (LR) for total nitrogen. The first 7 features describe current influent conditions and are standardized using training-set means and standard deviations. The 20 lagged features and the mean effluent total nitrogen concentration over the previous 10 observations retain their original units. The model has 29 regression parameters including the intercept. Both the original model for this task and the common linear baseline use linear regression.",
+  "paper_r2": 0.74,
+  "dataset": {
+    "nontest": {
+      "path": "./task/dataset/task30/nontest.csv",
+      "sample_count": 812
+    },
+    "test": {
+      "path": "./task/dataset/task30/test.csv",
+      "sample_count": 150
+    },
+    "note": "Cleaning the 1,205 records in the original data.csv according to Section 2.4 of the paper leaves 1,017 monitoring dates with a median interval of 1 day. Lags follow the observation order without interpolation. The first 10 dates lack a complete history and are excluded before splitting the data according to the paper's time windows. The row_id field gives the monitoring date. Test observations are simulated one at a time in monitoring order, using previously observed effluent total nitrogen concentrations as they become available. This setup does not support multi-step forecasting from a single origin."
+  },
+  "feature": [
+    {
+      "name": "Temperature_in",
+      "meaning": "Current influent temperature",
+      "unit": "°C"
+    },
+    {
+      "name": "pH_in",
+      "meaning": "Current influent pH",
+      "unit": "dimensionless"
+    },
+    {
+      "name": "COD_in",
+      "meaning": "Current influent chemical oxygen demand",
+      "unit": "mg/L"
+    },
+    {
+      "name": "BOD5_in",
+      "meaning": "Current influent five-day biochemical oxygen demand",
+      "unit": "mg/L"
+    },
+    {
+      "name": "TN_in",
+      "meaning": "Current influent total nitrogen concentration",
+      "unit": "mg/L"
+    },
+    {
+      "name": "TP_in",
+      "meaning": "Current influent total phosphorus concentration",
+      "unit": "mg/L"
+    },
+    {
+      "name": "TSS_in",
+      "meaning": "Current influent total suspended solids concentration",
+      "unit": "mg/L"
+    },
+    {
+      "name": "TN_out_lag1",
+      "meaning": "Effluent total nitrogen concentration 1 observation earlier",
+      "unit": "mg/L"
+    },
+    {
+      "name": "TN_in_lag1",
+      "meaning": "Influent total nitrogen concentration 1 observation earlier",
+      "unit": "mg/L"
+    },
+    {
+      "name": "TN_out_lag2",
+      "meaning": "Effluent total nitrogen concentration 2 observations earlier",
+      "unit": "mg/L"
+    },
+    {
+      "name": "TN_in_lag2",
+      "meaning": "Influent total nitrogen concentration 2 observations earlier",
+      "unit": "mg/L"
+    },
+    {
+      "name": "TN_out_lag3",
+      "meaning": "Effluent total nitrogen concentration 3 observations earlier",
+      "unit": "mg/L"
+    },
+    {
+      "name": "TN_in_lag3",
+      "meaning": "Influent total nitrogen concentration 3 observations earlier",
+      "unit": "mg/L"
+    },
+    {
+      "name": "TN_out_lag4",
+      "meaning": "Effluent total nitrogen concentration 4 observations earlier",
+      "unit": "mg/L"
+    },
+    {
+      "name": "TN_in_lag4",
+      "meaning": "Influent total nitrogen concentration 4 observations earlier",
+      "unit": "mg/L"
+    },
+    {
+      "name": "TN_out_lag5",
+      "meaning": "Effluent total nitrogen concentration 5 observations earlier",
+      "unit": "mg/L"
+    },
+    {
+      "name": "TN_in_lag5",
+      "meaning": "Influent total nitrogen concentration 5 observations earlier",
+      "unit": "mg/L"
+    },
+    {
+      "name": "TN_out_lag6",
+      "meaning": "Effluent total nitrogen concentration 6 observations earlier",
+      "unit": "mg/L"
+    },
+    {
+      "name": "TN_in_lag6",
+      "meaning": "Influent total nitrogen concentration 6 observations earlier",
+      "unit": "mg/L"
+    },
+    {
+      "name": "TN_out_lag7",
+      "meaning": "Effluent total nitrogen concentration 7 observations earlier",
+      "unit": "mg/L"
+    },
+    {
+      "name": "TN_in_lag7",
+      "meaning": "Influent total nitrogen concentration 7 observations earlier",
+      "unit": "mg/L"
+    },
+    {
+      "name": "TN_out_lag8",
+      "meaning": "Effluent total nitrogen concentration 8 observations earlier",
+      "unit": "mg/L"
+    },
+    {
+      "name": "TN_in_lag8",
+      "meaning": "Influent total nitrogen concentration 8 observations earlier",
+      "unit": "mg/L"
+    },
+    {
+      "name": "TN_out_lag9",
+      "meaning": "Effluent total nitrogen concentration 9 observations earlier",
+      "unit": "mg/L"
+    },
+    {
+      "name": "TN_in_lag9",
+      "meaning": "Influent total nitrogen concentration 9 observations earlier",
+      "unit": "mg/L"
+    },
+    {
+      "name": "TN_out_lag10",
+      "meaning": "Effluent total nitrogen concentration 10 observations earlier",
+      "unit": "mg/L"
+    },
+    {
+      "name": "TN_in_lag10",
+      "meaning": "Influent total nitrogen concentration 10 observations earlier",
+      "unit": "mg/L"
+    },
+    {
+      "name": "TN_out_avg10",
+      "meaning": "Mean effluent total nitrogen concentration over the previous 10 observations",
+      "unit": "mg/L"
+    }
+  ],
+  "label": {
+    "name": "TN_out",
+    "meaning": "Current effluent total nitrogen concentration",
+    "unit": "mg/L"
+  },
+  "source": {
+    "doi": "10.3390/cleantechnol8050151",
+    "title": "Machine Learning for Effluent Forecasting at a Full-Scale Municipal Wastewater Treatment Plant: Seasonal Performance Deterioration and the Decisive Role of Prediction Horizon",
+    "year": 2026,
+    "code_web": "https://github.com/nikolaJovisic/upov-sombor",
+    "data_web": "https://github.com/nikolaJovisic/upov-sombor/blob/b65fbfc438e54af1a69167f672bd66982ddc95b6/data.csv"
+  }
+}

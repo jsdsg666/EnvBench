@@ -1,0 +1,67 @@
+{
+  "task": "Simulate the plant-wide 6-hour influent flow index on dry-weather weekdays using population estimates derived from mobile phone location data for the entire service area during the current interval and the four preceding retained intervals.",
+  "plant_description": {
+    "name": "Altenrhein Wastewater Treatment Plant (AVA)",
+    "location": "Altenrhein, Canton of St. Gallen, Switzerland",
+    "influent_source": "Domestic and industrial wastewater from the service area. The sewer network served 62,915 residents in 2019.",
+    "design_capacity": "no",
+    "daily_flow": "no",
+    "hrt": "no",
+    "process_flow": {
+      "flow1": "Three parallel influent flow monitoring sites at Ost, West, and Altenrhein",
+      "flow2": "Inlet to the Altenrhein Wastewater Treatment Plant"
+    }
+  },
+  "paper_model": "Neuenhofer et al. (2025) used ordinary least squares regression without an intercept to fit plant-wide influent flow using population indices for the current interval and the four preceding retained intervals. The model has 5 parameters.",
+  "paper_r2": 0.7,
+  "dataset": {
+    "nontest": {
+      "sample_count": 49,
+      "path": "./task/dataset/task18/nontest.csv"
+    },
+    "test": {
+      "sample_count": 13,
+      "path": "./task/dataset/task18/test.csv"
+    },
+    "note": "The authors released hourly population estimates and influent flow readings for July 15 through September 15, 2019. Following their code, the benchmark sums the hourly population estimates and flow readings separately within each 6-hour interval. The flow index is the sum of 6 readings in L/s and does not represent a volume. Intervals starting at midnight are excluded based on the aggregated timestamps. The dataset covers 22 weekdays with three intervals each. Constructing four lags from the retained sequence removes the first 4 rows. The selected dates in 2019 (MM-DD) are 07-15, 07-16, 07-17, 07-18, 07-19, 07-22, 07-23, 07-24, 07-25, 07-26, 08-01, 08-02, 08-05, 08-15, 08-16, 08-26, 08-27, 08-30, 09-04, 09-11, 09-12, and 09-13."
+  },
+  "feature": [
+    {
+      "name": "population",
+      "meaning": "Sum of hourly population estimates for the current interval",
+      "unit": "person·h"
+    },
+    {
+      "name": "population_lagged_1",
+      "meaning": "Sum of hourly population estimates for the retained interval at lag 1",
+      "unit": "person·h"
+    },
+    {
+      "name": "population_lagged_2",
+      "meaning": "Sum of hourly population estimates for the retained interval at lag 2",
+      "unit": "person·h"
+    },
+    {
+      "name": "population_lagged_3",
+      "meaning": "Sum of hourly population estimates for the retained interval at lag 3",
+      "unit": "person·h"
+    },
+    {
+      "name": "population_lagged_4",
+      "meaning": "Sum of hourly population estimates for the retained interval at lag 4",
+      "unit": "person·h"
+    }
+  ],
+  "label": {
+    "name": "flow",
+    "meaning": "Sum of hourly plant-wide influent flow readings during the current 6-hour interval",
+    "unit": "L/s"
+  },
+  "source": {
+    "doi": "10.2166/wst.2025.119",
+    "title": "Exploring the relationship between mobile positioning data and wastewater flows: evidence from five Swiss catchments",
+    "year": 2025,
+    "code_web": "https://gitlab.switch.ch/sww/mobile_flow_data_altenrhein_2019",
+    "data_web": "https://doi.org/10.25678/000D2B"
+  }
+}

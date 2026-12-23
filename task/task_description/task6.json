@@ -1,0 +1,91 @@
+{
+  "task": "Predict the percentage of malachite green degraded using catalyst properties, influent composition and irradiation conditions.",
+  "plant_description": {
+    "name": "Bismuth ferrite photocatalysis experiments",
+    "location": "no",
+    "influent_source": "Synthetic wastewater containing malachite green",
+    "design_capacity": "no",
+    "daily_flow": "no",
+    "hrt": "no",
+    "process_flow": {
+      "flow1": "Photocatalytic reactor"
+    }
+  },
+  "paper_model": "The authors used Gaussian process regression with a Matérn kernel but did not report all kernel parameters. The reproduction sets ν = 1.5, estimates standardization parameters from the non-test set and maximizes the marginal likelihood to estimate a length scale for each input dimension, the amplitude and the noise level.",
+  "paper_r2": 1.0,
+  "dataset": {
+    "nontest": {
+      "sample_count": 900,
+      "path": "./task/dataset/task6/nontest.csv"
+    },
+    "test": {
+      "sample_count": 300,
+      "path": "./task/dataset/task6/test.csv"
+    },
+    "note": "The post-reaction concentration Cf is excluded. The catalyst code is the mean of the normalized specific surface area and pore volume because the paper does not report the weights for the linear combination. Anions are encoded by normalized relative mass, with NaCO3 in the source table interpreted as carbonate. Measurements at different times may come from the same experiment. The random split starts from the original row order, so identical experimental conditions and observations may occur in both training and test sets. The evaluation measures only interpolation within the same experimental range."
+  },
+  "feature": [
+    {
+      "name": "surface_area",
+      "meaning": "Specific surface area",
+      "unit": "m²/g"
+    },
+    {
+      "name": "pore_volume",
+      "meaning": "Pore volume",
+      "unit": "cm³/g"
+    },
+    {
+      "name": "catalyst_dose",
+      "meaning": "Catalyst dose",
+      "unit": "g/L"
+    },
+    {
+      "name": "lamp_power",
+      "meaning": "Light source power",
+      "unit": "W"
+    },
+    {
+      "name": "time",
+      "meaning": "Reaction time",
+      "unit": "min"
+    },
+    {
+      "name": "pH",
+      "meaning": "Solution pH",
+      "unit": "1"
+    },
+    {
+      "name": "ha",
+      "meaning": "Humic acid concentration",
+      "unit": "mg/L"
+    },
+    {
+      "name": "mg_in",
+      "meaning": "Initial malachite green concentration",
+      "unit": "mg/L"
+    },
+    {
+      "name": "anion",
+      "meaning": "Normalized relative mass of the anion",
+      "unit": "1"
+    },
+    {
+      "name": "catalyst",
+      "meaning": "Catalyst type code",
+      "unit": "1"
+    }
+  ],
+  "label": {
+    "name": "mg_degradation",
+    "meaning": "Percentage of malachite green degraded",
+    "unit": "%"
+  },
+  "source": {
+    "doi": "10.1038/s41598-024-58976-x",
+    "title": "Machine learning-powered estimation of malachite green photocatalytic degradation with NML-BiFeO3 composites",
+    "year": 2024,
+    "code_web": null,
+    "data_web": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41598-024-58976-x/MediaObjects/41598_2024_58976_MOESM1_ESM.docx"
+  }
+}

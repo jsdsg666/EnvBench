@@ -1,0 +1,66 @@
+{
+  "task": "Predict the amount of hexavalent chromium adsorbed per unit mass of adsorbent using contact time, influent pH, ionic strength, chromium concentration and adsorbent dose.",
+  "plant_description": {
+    "name": "Biochar adsorption unit",
+    "location": "no",
+    "influent_source": "Synthetic wastewater containing hexavalent chromium",
+    "design_capacity": "no",
+    "daily_flow": "no",
+    "hrt": "no",
+    "process_flow": {
+      "flow1": "Batch adsorption reactor"
+    }
+  },
+  "paper_model": "Following the paper, the random forest uses 600 trees, a minimum of 4 samples to split a node, at least 2 samples per leaf and seed 2025. At each split, it uses the square-root rule to select the number of randomly sampled candidate features.",
+  "paper_r2": 0.934,
+  "dataset": {
+    "nontest": {
+      "path": "./task/dataset/task11/nontest.csv",
+      "sample_count": 423
+    },
+    "test": {
+      "path": "./task/dataset/task11/test.csv",
+      "sample_count": 181
+    },
+    "note": "The original supplementary dataset contains 604 records. The model uses only the five inputs listed in the paper and excludes removal efficiency, sample names and operating condition labels. The original numerical values are used without assuming that every record represents an independent measurement."
+  },
+  "feature": [
+    {
+      "name": "time_min",
+      "meaning": "Contact time",
+      "unit": "min"
+    },
+    {
+      "name": "pH",
+      "meaning": "Solution pH",
+      "unit": "1"
+    },
+    {
+      "name": "ionic_strength_M",
+      "meaning": "Ionic strength",
+      "unit": "mol/L"
+    },
+    {
+      "name": "C0_mgL",
+      "meaning": "Initial hexavalent chromium concentration",
+      "unit": "mg/L"
+    },
+    {
+      "name": "dosage_gL",
+      "meaning": "Adsorbent dose",
+      "unit": "g/L"
+    }
+  ],
+  "label": {
+    "name": "Qe_mgg",
+    "meaning": "Mass of hexavalent chromium adsorbed per unit mass of adsorbent",
+    "unit": "mg/g"
+  },
+  "source": {
+    "doi": "10.1039/d5ra05229g",
+    "title": "Integrating artificial intelligence with kinetic studies for Cr(VI) removal using young durian fruit biochar: a random forest regressor approach",
+    "year": 2025,
+    "code_web": null,
+    "data_web": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12577751.1/RA-015-D5RA05229G-s001.csv"
+  }
+}

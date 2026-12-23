@@ -1,0 +1,8 @@
+openai-codex==0.169.0
+anthropic==2.25.0
+google-genai==2.33.0
+python-dotenv==1.2.4
+numpy==2.2.6
+pandas==2.3.3
+scikit-learn==1.7.2
+tomli==2.5.0; python_version < "3.11"

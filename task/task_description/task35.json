@@ -1,0 +1,74 @@
+{
+  "task": "Simulate normalized effluent chemical oxygen demand in an aerobic granular sludge sequencing batch reactor at 30 °C using influent quality and mixed liquor suspended solids concentration.",
+  "plant_description": {
+    "name": "Aerobic granular sludge sequencing batch reactor (SBR) at 30 °C",
+    "location": "Laboratory system at an unspecified location.",
+    "influent_source": "Synthetic wastewater prepared from sodium acetate, ammonium salts, phosphates, and other inorganic salts.",
+    "design_capacity": "3 L reactor volume",
+    "daily_flow": "no",
+    "hrt": "no",
+    "process_flow": {
+      "flow1": "Filling for 60 min",
+      "flow2": "Aeration for 110 min",
+      "flow3": "Settling for 5 min",
+      "flow4": "Decanting for 5 min"
+    }
+  },
+  "paper_model": "The support vector regression (SVR) model uses a radial basis function kernel with the optimal grid search settings for 30 °C from parameter set 696 in Table 2. The model fits the authors' published normalized data directly with C=128, γ=0.125, and ε=0.01. To approximate the averaged model described in the paper, the implementation trains one SVR for each of 10 cross-validation folds on the non-test set and averages their test predictions with equal weights. The paper does not specify the averaging procedure.",
+  "paper_r2": 0.8929,
+  "dataset": {
+    "nontest": {
+      "path": "./task/dataset/task35/nontest.csv",
+      "sample_count": 11
+    },
+    "test": {
+      "path": "./task/dataset/task35/test.csv",
+      "sample_count": 10
+    },
+    "note": "The dataset includes all 21 records at 30 °C from supplementary Table S1, spanning 60 days at intervals of approximately 3 days. The row_id field gives the day of the experiment. All variables retain the dimensionless normalized values published by the authors. Table 1 reports an effluent COD range of 60–198 mg/L in physical units. The interleaved holdout split evaluates the model's fit across operating conditions. It does not measure forecasting performance for future periods."
+  },
+  "feature": [
+    {
+      "name": "COD_in",
+      "meaning": "Normalized influent chemical oxygen demand",
+      "unit": "dimensionless"
+    },
+    {
+      "name": "TOC_in",
+      "meaning": "Normalized influent total organic carbon concentration",
+      "unit": "dimensionless"
+    },
+    {
+      "name": "TP_in",
+      "meaning": "Normalized influent total phosphorus concentration",
+      "unit": "dimensionless"
+    },
+    {
+      "name": "TN_in",
+      "meaning": "Normalized influent total nitrogen concentration",
+      "unit": "dimensionless"
+    },
+    {
+      "name": "AN_in",
+      "meaning": "Normalized influent ammonia nitrogen concentration",
+      "unit": "dimensionless"
+    },
+    {
+      "name": "MLSS",
+      "meaning": "Normalized mixed liquor suspended solids concentration",
+      "unit": "dimensionless"
+    }
+  ],
+  "label": {
+    "name": "COD_out",
+    "meaning": "Normalized effluent chemical oxygen demand",
+    "unit": "dimensionless"
+  },
+  "source": {
+    "doi": "10.3390/membranes11080554",
+    "title": "Support Vector Regression Modelling of an Aerobic Granular Sludge in Sequential Batch Reactor",
+    "year": 2021,
+    "code_web": null,
+    "data_web": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8400290.1/membranes-11-00554-s001.zip"
+  }
+}

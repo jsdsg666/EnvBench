@@ -1,0 +1,47 @@
+{
+  "task": "Predict the dissolved N₂O concentration in tank 1 of biological treatment train 3 at a 15-minute horizon using measurements from the same tank up to the current time.",
+  "plant_description": {
+    "name": "Avedøre Wastewater Treatment Plant (BIOFOS)",
+    "location": "Avedøre, Denmark",
+    "influent_source": "Municipal wastewater",
+    "design_capacity": "Approximately 350,000 population equivalents",
+    "daily_flow": "no",
+    "hrt": "no",
+    "process_flow": {
+      "flow1": "Plant inlet system",
+      "flow2": "Tank 1 with alternating aeration in biological treatment train 3"
+    }
+  },
+  "paper_model": "The persistence baseline in Table 1 of Yan et al. (2026) uses the most recent valid observation available at prediction time and has 0 fitted parameters. The task retains only the current value required for this baseline and excludes the gated deep learning model from the paper.",
+  "paper_r2": 0.897,
+  "dataset": {
+    "nontest": {
+      "path": "./task/dataset/task10/nontest.csv",
+      "sample_count": 100119
+    },
+    "test": {
+      "path": "./task/dataset/task10/test.csv",
+      "sample_count": 36928
+    },
+    "note": "Timestamps for the 906,815 original records were converted to UTC. Each 5-minute bin uses the mean concentration and the worst quality flag in that bin. The eligible windows follow the paper's 6-hour history and maximum 30-minute look-ahead, with the prediction horizon fixed at 15 minutes. Missing input values were forward-filled from past observations for up to 60 minutes. Any remaining gaps were filled with 0. Rows were retained only when the quality flag at the target time was 0. The row_id field gives the UTC start time of the last input bin. The data come from Hansen et al., Mendeley Data v4, licensed under CC BY 4.0. Identical sensor readings may occur at different times, so partition checks use distinct UTC timestamps."
+  },
+  "feature": [
+    {
+      "name": "recent_n2o",
+      "meaning": "Dissolved nitrous oxide concentration in the current time bin, with missing values imputed using only information available up to that time",
+      "unit": "mg-N/L"
+    }
+  ],
+  "label": {
+    "name": "n2o_15min",
+    "meaning": "Dissolved nitrous oxide concentration at the same monitoring point 15 minutes later",
+    "unit": "mg-N/L"
+  },
+  "source": {
+    "doi": "10.12677/aep.2026.1612187",
+    "title": "Multi-Step Prediction of Dissolved N₂O Concentrations in Wastewater Treatment Using Deep Learning and Quality Gating with a Non-Autoregressive Decision Model",
+    "year": 2026,
+    "code_web": null,
+    "data_web": "https://doi.org/10.17632/xmbxhscgpr.4"
+  }
+}

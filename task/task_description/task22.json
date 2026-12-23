@@ -1,0 +1,73 @@
+{
+  "task": "Estimate the effluent total nitrogen concentration in an SPDA system using operating conditions, influent nitrate nitrogen concentration, the influent ammonium-to-nitrate nitrogen ratio, and the ratio of concurrent changes in ammonium and nitrate nitrogen concentrations.",
+  "plant_description": {
+    "name": "Sulfide-driven partial denitrification coupled with anammox (SPDA) system",
+    "location": "Data compiled from multiple studies",
+    "influent_source": "Nitrogen-containing wastewater",
+    "design_capacity": "no",
+    "daily_flow": "no",
+    "hrt": "The HRT column gives the hydraulic retention time for each record.",
+    "process_flow": {
+      "flow1": "Inlet for nitrogen-containing wastewater",
+      "flow2": "Reactor coupling sulfide-driven partial denitrification with anammox",
+      "flow3": "Treatment unit outlet"
+    }
+  },
+  "paper_model": "The benchmark uses the six TNeff inputs in Figures 2b and 5b and the random forest model in Table S6. It applies min–max scaling during fitting and converts predictions back to the original scale. The final hyperparameters could not be verified, so the reproduction uses 100 trees and the scikit-learn defaults for all other settings.",
+  "paper_r2": 0.863,
+  "dataset": {
+    "nontest": {
+      "sample_count": 1481,
+      "path": "./task/dataset/task22/nontest.csv"
+    },
+    "test": {
+      "sample_count": 371,
+      "path": "./task/dataset/task22/test.csv"
+    },
+    "note": "The benchmark restricts operating conditions to the ranges of the 7 candidate inputs after cleaning, as indicated in the Allselected worksheet and Table S4. It retains all measured effluent total nitrogen concentrations within these ranges without filtering on the target or on effluent sulfate. Differences between the summary statistics in Table S4 and the released worksheet prevent exact reproduction of the outlier filtering. The ratio ΔNH₄⁺/ΔNO₃⁻ depends on concurrent effluent measurements, making this a retrospective soft-sensing task. The row_id field records the source worksheet row number. The test samples and effluent ranges differ from the study."
+  },
+  "feature": [
+    {
+      "name": "temperature",
+      "meaning": "Operating temperature",
+      "unit": "°C"
+    },
+    {
+      "name": "pH",
+      "meaning": "pH",
+      "unit": "1"
+    },
+    {
+      "name": "HRT",
+      "meaning": "Hydraulic retention time",
+      "unit": "h"
+    },
+    {
+      "name": "no3_in",
+      "meaning": "Influent nitrate nitrogen concentration",
+      "unit": "mg/L"
+    },
+    {
+      "name": "nh4_no3",
+      "meaning": "Ratio of influent ammonium nitrogen to influent nitrate nitrogen",
+      "unit": "1"
+    },
+    {
+      "name": "delta_nh4_no3",
+      "meaning": "Ratio of the change in ammonium nitrogen concentration to the concurrent change in nitrate nitrogen concentration",
+      "unit": "1"
+    }
+  ],
+  "label": {
+    "name": "TN_eff",
+    "meaning": "Effluent total nitrogen concentration",
+    "unit": "mg/L"
+  },
+  "source": {
+    "doi": "10.1016/j.jwpe.2026.111402",
+    "title": "Hybrid H2O automated machine learning-based soft sensor for real-time monitoring and optimisation of sulfate and nitrogen in sulfide-driven partial denitrification-coupled anammox processes",
+    "year": 2027,
+    "code_web": null,
+    "data_web": "https://ars.els-cdn.com/content/image/1-s2.0-S2214714426019665-mmc2.xlsx"
+  }
+}

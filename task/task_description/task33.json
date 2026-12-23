@@ -1,0 +1,111 @@
+{
+  "task": "Predict chemical oxygen demand (COD) removal efficiency from electrode configuration, electrolysis conditions, and initial water quality.",
+  "plant_description": {
+    "name": "Electrocoagulation reactor",
+    "location": "no",
+    "influent_source": "Water samples containing organic pollutants",
+    "design_capacity": "no",
+    "daily_flow": "no",
+    "hrt": "no",
+    "process_flow": {
+      "flow1": "Electrocoagulation"
+    }
+  },
+  "paper_model": "The Super Learner implementation follows Figure 2 and Table 2. Linear regression combines out-of-fold predictions from XGBoost, gradient boosting regression, and random forest using fivefold cross-validation. Gradient boosting regression and random forest use seed 8. The paper does not specify an XGBoost seed, so the implementation uses 42. XGBoost has no direct equivalent of the min_samples_split=4 setting listed in the table. This setting is omitted.",
+  "paper_r2": 0.953,
+  "dataset": {
+    "nontest": {
+      "path": "./task/dataset/task33/nontest.csv",
+      "sample_count": 303
+    },
+    "test": {
+      "path": "./task/dataset/task33/test.csv",
+      "sample_count": 76
+    },
+    "note": "The first 14 columns of the original table serve as inputs, and Actual is the sole target. The RFR, GBR, XGB, and SL columns contain predictions from the paper and are excluded."
+  },
+  "feature": [
+    {
+      "name": "anode_Al",
+      "meaning": "Aluminum (Al) anode indicator",
+      "unit": "1"
+    },
+    {
+      "name": "anode_Cu",
+      "meaning": "Copper (Cu) anode indicator",
+      "unit": "1"
+    },
+    {
+      "name": "anode_Fe",
+      "meaning": "Iron (Fe) anode indicator",
+      "unit": "1"
+    },
+    {
+      "name": "cathode_Al",
+      "meaning": "Aluminum (Al) cathode indicator",
+      "unit": "1"
+    },
+    {
+      "name": "cathode_Fe",
+      "meaning": "Iron (Fe) cathode indicator",
+      "unit": "1"
+    },
+    {
+      "name": "cathode_SS",
+      "meaning": "Stainless steel (SS) cathode indicator",
+      "unit": "1"
+    },
+    {
+      "name": "distance",
+      "meaning": "Interelectrode distance",
+      "unit": "cm"
+    },
+    {
+      "name": "area_volume",
+      "meaning": "Ratio of electrode area to water volume",
+      "unit": "m²/m³"
+    },
+    {
+      "name": "electrodes",
+      "meaning": "Number of electrodes",
+      "unit": "count"
+    },
+    {
+      "name": "conductivity",
+      "meaning": "Electrical conductivity",
+      "unit": "μS/cm"
+    },
+    {
+      "name": "current_density",
+      "meaning": "Current density",
+      "unit": "mA/cm²"
+    },
+    {
+      "name": "pH",
+      "meaning": "Initial pH",
+      "unit": "1"
+    },
+    {
+      "name": "COD_in",
+      "meaning": "Initial chemical oxygen demand",
+      "unit": "mg/L"
+    },
+    {
+      "name": "time",
+      "meaning": "Electrolysis time",
+      "unit": "min"
+    }
+  ],
+  "label": {
+    "name": "COD_removal",
+    "meaning": "Chemical oxygen demand removal efficiency",
+    "unit": "%"
+  },
+  "source": {
+    "doi": "10.1016/j.jece.2025.117469",
+    "title": "Machine learning-aided prediction of COD removal in the electrocoagulation process using a super learner model",
+    "year": 2025,
+    "code_web": null,
+    "data_web": "https://ars.els-cdn.com/content/image/1-s2.0-S2213343725021657-mmc1.xlsx"
+  }
+}

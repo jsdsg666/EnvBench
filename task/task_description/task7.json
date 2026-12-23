@@ -1,0 +1,401 @@
+{
+  "task": "Predict the negative logarithm of the degradation rate constant using pollutant identity, influent concentration and photocatalytic reaction conditions.",
+  "plant_description": {
+    "name": "Compilation of titanium dioxide photocatalysis experiments",
+    "location": "no",
+    "influent_source": "Synthetic wastewater containing various organic pollutants",
+    "design_capacity": "no",
+    "daily_flow": "no",
+    "hrt": "no",
+    "process_flow": {
+      "flow1": "Titanium dioxide photocatalytic reactor"
+    }
+  },
+  "paper_model": "The reproduction uses the published XGBoost model with 200 trees, a learning rate of 0.1, a maximum depth of 6 and seed 42. Preprocessing includes one-hot encoding and standardization.",
+  "paper_r2": 0.9021,
+  "dataset": {
+    "nontest": {
+      "path": "./task/dataset/task7/nontest.csv",
+      "sample_count": 112
+    },
+    "test": {
+      "path": "./task/dataset/task7/test.csv",
+      "sample_count": 38
+    },
+    "note": "The dataset contains 150 records. Pollutant identities are one-hot encoded, and missing pH values are imputed with the median pH of the non-test set. The source table provides no unique experiment identifiers, so row numbers are used for verification."
+  },
+  "feature": [
+    {
+      "name": "light",
+      "meaning": "Light intensity",
+      "unit": "mW/cm²"
+    },
+    {
+      "name": "size",
+      "meaning": "Particle size",
+      "unit": "nm"
+    },
+    {
+      "name": "area",
+      "meaning": "Specific surface area",
+      "unit": "m²/g"
+    },
+    {
+      "name": "temp",
+      "meaning": "Temperature",
+      "unit": "°C"
+    },
+    {
+      "name": "dose",
+      "meaning": "Catalyst concentration",
+      "unit": "g/L"
+    },
+    {
+      "name": "conc",
+      "meaning": "Initial pollutant concentration",
+      "unit": "mg/L"
+    },
+    {
+      "name": "pH",
+      "meaning": "Solution pH",
+      "unit": "1"
+    },
+    {
+      "name": "pollutant_1",
+      "meaning": "1 if the pollutant is 1,4-Dioxane, 0 otherwise",
+      "unit": "1"
+    },
+    {
+      "name": "pollutant_2",
+      "meaning": "1 if the pollutant is 17-beta estradiol, 0 otherwise",
+      "unit": "1"
+    },
+    {
+      "name": "pollutant_3",
+      "meaning": "1 if the pollutant is 2,6-Dichlorophenol, 0 otherwise",
+      "unit": "1"
+    },
+    {
+      "name": "pollutant_4",
+      "meaning": "1 if the pollutant is 2-Chlorophenol, 0 otherwise",
+      "unit": "1"
+    },
+    {
+      "name": "pollutant_5",
+      "meaning": "1 if the pollutant is 2-Naphthol, 0 otherwise",
+      "unit": "1"
+    },
+    {
+      "name": "pollutant_6",
+      "meaning": "1 if the pollutant is 2-Propanol, 0 otherwise",
+      "unit": "1"
+    },
+    {
+      "name": "pollutant_7",
+      "meaning": "1 if the pollutant is 4-Chlorophenol, 0 otherwise",
+      "unit": "1"
+    },
+    {
+      "name": "pollutant_8",
+      "meaning": "1 if the pollutant is 4-NP, 0 otherwise",
+      "unit": "1"
+    },
+    {
+      "name": "pollutant_9",
+      "meaning": "1 if the pollutant is AR114, 0 otherwise",
+      "unit": "1"
+    },
+    {
+      "name": "pollutant_10",
+      "meaning": "1 if the pollutant is Acetic acid, 0 otherwise",
+      "unit": "1"
+    },
+    {
+      "name": "pollutant_11",
+      "meaning": "1 if the pollutant is Acetone, 0 otherwise",
+      "unit": "1"
+    },
+    {
+      "name": "pollutant_12",
+      "meaning": "1 if the pollutant is Acid Red 27, 0 otherwise",
+      "unit": "1"
+    },
+    {
+      "name": "pollutant_13",
+      "meaning": "1 if the pollutant is Atenolol, 0 otherwise",
+      "unit": "1"
+    },
+    {
+      "name": "pollutant_14",
+      "meaning": "1 if the pollutant is Benzoic acid, 0 otherwise",
+      "unit": "1"
+    },
+    {
+      "name": "pollutant_15",
+      "meaning": "1 if the pollutant is Benzylparaben, 0 otherwise",
+      "unit": "1"
+    },
+    {
+      "name": "pollutant_16",
+      "meaning": "1 if the pollutant is Biphthalate, 0 otherwise",
+      "unit": "1"
+    },
+    {
+      "name": "pollutant_17",
+      "meaning": "1 if the pollutant is Bisphenol A, 0 otherwise",
+      "unit": "1"
+    },
+    {
+      "name": "pollutant_18",
+      "meaning": "1 if the pollutant is Bromophos ethyl, 0 otherwise",
+      "unit": "1"
+    },
+    {
+      "name": "pollutant_19",
+      "meaning": "1 if the pollutant is Bromophos methyl, 0 otherwise",
+      "unit": "1"
+    },
+    {
+      "name": "pollutant_20",
+      "meaning": "1 if the pollutant is Carbamazepine, 0 otherwise",
+      "unit": "1"
+    },
+    {
+      "name": "pollutant_21",
+      "meaning": "1 if the pollutant is Chlorobenzene, 0 otherwise",
+      "unit": "1"
+    },
+    {
+      "name": "pollutant_22",
+      "meaning": "1 if the pollutant is Chloroform, 0 otherwise",
+      "unit": "1"
+    },
+    {
+      "name": "pollutant_23",
+      "meaning": "1 if the pollutant is Ciprofloxacin, 0 otherwise",
+      "unit": "1"
+    },
+    {
+      "name": "pollutant_24",
+      "meaning": "1 if the pollutant is Clofibric acid, 0 otherwise",
+      "unit": "1"
+    },
+    {
+      "name": "pollutant_25",
+      "meaning": "1 if the pollutant is Daminozid, 0 otherwise",
+      "unit": "1"
+    },
+    {
+      "name": "pollutant_26",
+      "meaning": "1 if the pollutant is Dicamba, 0 otherwise",
+      "unit": "1"
+    },
+    {
+      "name": "pollutant_27",
+      "meaning": "1 if the pollutant is Dichlofenthion, 0 otherwise",
+      "unit": "1"
+    },
+    {
+      "name": "pollutant_28",
+      "meaning": "1 if the pollutant is Dichloroethane, 0 otherwise",
+      "unit": "1"
+    },
+    {
+      "name": "pollutant_29",
+      "meaning": "1 if the pollutant is Dichlorvos, 0 otherwise",
+      "unit": "1"
+    },
+    {
+      "name": "pollutant_30",
+      "meaning": "1 if the pollutant is Erioglaucine, 0 otherwise",
+      "unit": "1"
+    },
+    {
+      "name": "pollutant_31",
+      "meaning": "1 if the pollutant is Ethanol, 0 otherwise",
+      "unit": "1"
+    },
+    {
+      "name": "pollutant_32",
+      "meaning": "1 if the pollutant is Ethyl acetate, 0 otherwise",
+      "unit": "1"
+    },
+    {
+      "name": "pollutant_33",
+      "meaning": "1 if the pollutant is Floumeturon, 0 otherwise",
+      "unit": "1"
+    },
+    {
+      "name": "pollutant_34",
+      "meaning": "1 if the pollutant is Formic acid, 0 otherwise",
+      "unit": "1"
+    },
+    {
+      "name": "pollutant_35",
+      "meaning": "1 if the pollutant is Gemfibrozil, 0 otherwise",
+      "unit": "1"
+    },
+    {
+      "name": "pollutant_36",
+      "meaning": "1 if the pollutant is Gentian violet, 0 otherwise",
+      "unit": "1"
+    },
+    {
+      "name": "pollutant_37",
+      "meaning": "1 if the pollutant is Indole-3-acetic acid, 0 otherwise",
+      "unit": "1"
+    },
+    {
+      "name": "pollutant_38",
+      "meaning": "1 if the pollutant is Indole-3-butyric acid, 0 otherwise",
+      "unit": "1"
+    },
+    {
+      "name": "pollutant_39",
+      "meaning": "1 if the pollutant is Lamivudine, 0 otherwise",
+      "unit": "1"
+    },
+    {
+      "name": "pollutant_40",
+      "meaning": "1 if the pollutant is Methanol, 0 otherwise",
+      "unit": "1"
+    },
+    {
+      "name": "pollutant_41",
+      "meaning": "1 if the pollutant is Methylene blue, 0 otherwise",
+      "unit": "1"
+    },
+    {
+      "name": "pollutant_42",
+      "meaning": "1 if the pollutant is Monuron, 0 otherwise",
+      "unit": "1"
+    },
+    {
+      "name": "pollutant_43",
+      "meaning": "1 if the pollutant is Nitrobenzene, 0 otherwise",
+      "unit": "1"
+    },
+    {
+      "name": "pollutant_44",
+      "meaning": "1 if the pollutant is Ofloxacin, 0 otherwise",
+      "unit": "1"
+    },
+    {
+      "name": "pollutant_45",
+      "meaning": "1 if the pollutant is Parathion ethyl, 0 otherwise",
+      "unit": "1"
+    },
+    {
+      "name": "pollutant_46",
+      "meaning": "1 if the pollutant is Parathion methyl, 0 otherwise",
+      "unit": "1"
+    },
+    {
+      "name": "pollutant_47",
+      "meaning": "1 if the pollutant is Phenol, 0 otherwise",
+      "unit": "1"
+    },
+    {
+      "name": "pollutant_48",
+      "meaning": "1 if the pollutant is Phorate, 0 otherwise",
+      "unit": "1"
+    },
+    {
+      "name": "pollutant_49",
+      "meaning": "1 if the pollutant is Phosphamidon, 0 otherwise",
+      "unit": "1"
+    },
+    {
+      "name": "pollutant_50",
+      "meaning": "1 if the pollutant is Propachlor, 0 otherwise",
+      "unit": "1"
+    },
+    {
+      "name": "pollutant_51",
+      "meaning": "1 if the pollutant is Propazine, 0 otherwise",
+      "unit": "1"
+    },
+    {
+      "name": "pollutant_52",
+      "meaning": "1 if the pollutant is Propham, 0 otherwise",
+      "unit": "1"
+    },
+    {
+      "name": "pollutant_53",
+      "meaning": "1 if the pollutant is Red MX-5B, 0 otherwise",
+      "unit": "1"
+    },
+    {
+      "name": "pollutant_54",
+      "meaning": "1 if the pollutant is Rhodamine B, 0 otherwise",
+      "unit": "1"
+    },
+    {
+      "name": "pollutant_55",
+      "meaning": "1 if the pollutant is Salicyclic acid, 0 otherwise",
+      "unit": "1"
+    },
+    {
+      "name": "pollutant_56",
+      "meaning": "1 if the pollutant is Sucrose, 0 otherwise",
+      "unit": "1"
+    },
+    {
+      "name": "pollutant_57",
+      "meaning": "1 if the pollutant is Sulfamethoxazole, 0 otherwise",
+      "unit": "1"
+    },
+    {
+      "name": "pollutant_58",
+      "meaning": "1 if the pollutant is Tebuthiuron, 0 otherwise",
+      "unit": "1"
+    },
+    {
+      "name": "pollutant_59",
+      "meaning": "1 if the pollutant is Terbufos, 0 otherwise",
+      "unit": "1"
+    },
+    {
+      "name": "pollutant_60",
+      "meaning": "1 if the pollutant is Trichloroethylene, 0 otherwise",
+      "unit": "1"
+    },
+    {
+      "name": "pollutant_61",
+      "meaning": "1 if the pollutant is Umbelliferone, 0 otherwise",
+      "unit": "1"
+    },
+    {
+      "name": "pollutant_62",
+      "meaning": "1 if the pollutant is acid orange 7, 0 otherwise",
+      "unit": "1"
+    },
+    {
+      "name": "pollutant_63",
+      "meaning": "1 if the pollutant is indigo carmine, 0 otherwise",
+      "unit": "1"
+    },
+    {
+      "name": "pollutant_64",
+      "meaning": "1 if the pollutant is n-Nitrosodimethylamine, 0 otherwise",
+      "unit": "1"
+    },
+    {
+      "name": "pollutant_65",
+      "meaning": "1 if the pollutant is n-Propanol, 0 otherwise",
+      "unit": "1"
+    }
+  ],
+  "label": {
+    "name": "neg_log_k",
+    "meaning": "Negative logarithm of the rate constant k, with k expressed in min⁻¹",
+    "unit": "1"
+  },
+  "source": {
+    "doi": "10.1038/s41598-026-51108-7",
+    "title": "Machine learning modeling to predict the photocatalytic degradation rate constant in wastewater using TiO2",
+    "year": 2026,
+    "code_web": null,
+    "data_web": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41598-026-51108-7/MediaObjects/41598_2026_51108_MOESM1_ESM.docx"
+  }
+}
