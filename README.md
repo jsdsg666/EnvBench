@@ -5,7 +5,7 @@
 <h1 align="center">WWSimBench</h1>
 
 <p align="center">
-  A benchmark for LLMs on <strong>36 wastewater treatment prediction tasks</strong> from <strong>32 studies</strong>.<br>
+  A benchmark for LLMs on <strong>wastewater treatment engineering</strong>.<br>
   基于 <strong>32 篇论文</strong>中的 <strong>36 个污水处理预测任务</strong>，评估大语言模型的过程模拟能力。
 </p>
 
