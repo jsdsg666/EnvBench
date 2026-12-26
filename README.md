@@ -1,11 +1,22 @@
-# WWSimBench
+<p align="center">
+  <img src="logo.svg" width="144" alt="WWSimBench logo">
+</p>
+
+<h1 align="center">WWSimBench</h1>
+
+<p align="center">
+  A benchmark for LLMs on <strong>36 wastewater treatment prediction tasks</strong> from <strong>32 studies</strong>.<br>
+  基于 <strong>32 篇论文</strong>中的 <strong>36 个污水处理预测任务</strong>，评估大语言模型的过程模拟能力。
+</p>
+
+https://github.com/user-attachments/assets/17de897b-dc8e-4041-b796-fec25864b180
 
 <details name="language">
 <summary><strong>简体中文</strong></summary>
 
-WWSimBench 汇集了 32 篇论文中的 36 个污水处理预测任务，用于评估大语言模型在污水处理过程模拟中的表现。仓库提供任务说明、固定的数据集划分和三种基线模型。每次运行都会为提交的 Python 程序生成预测结果和评分。
-
 [演示视频（MP4，35 秒）](sivideo_edited.mp4) · 输入一条提示后，Codex 用三个随机种子分别在全部 36 个任务上运行线性回归（LIN）基线，再对 108 次运行的预测结果逐一重新评分。
+
+仓库提供任务说明、固定的数据集划分和三种基线模型。每次运行都会为提交的 Python 程序生成预测结果和评分。
 
 ## 运行基线模型
 
@@ -74,9 +85,9 @@ WWSimBench 的代码采用 [MIT 许可证](LICENSE)。第三方数据集沿用�
 <details name="language" open>
 <summary><strong>English</strong></summary>
 
-WWSimBench evaluates large language models on 36 wastewater treatment prediction tasks drawn from 32 studies. The repository includes task definitions, fixed data splits and three baseline models. Each run generates predictions and scores for the submitted Python programs.
-
 [Video demo (MP4, 35 s)](sivideo_edited.mp4) · With a single prompt, Codex runs the linear regression (LIN) baseline on all 36 tasks using three random seeds, then rescores the saved predictions for all 108 runs.
+
+The repository includes task definitions, fixed data splits and three baseline models. Each run generates predictions and scores for the submitted Python programs.
 
 ## Run the baselines
 
