@@ -1,8 +1,10 @@
 # WWSimBench
 
-[English](README.md) | **简体中文**
+[English](https://github.com/jsdsg666/WWSimBench) | **简体中文**
 
 WWSimBench 汇集了 32 篇论文中的 36 个污水处理预测任务，用于评估大语言模型在污水处理过程模拟中的表现。仓库提供任务说明、固定的数据集划分和三种基线模型。每次运行都会为提交的 Python 程序生成预测结果和评分。
+
+[演示视频（MP4，35 秒）](sivideo_edited.mp4) · 输入一条提示后，Codex 用三个随机种子分别在全部 36 个任务上运行线性回归（LIN）基线，再对 108 次运行的预测结果逐一重新评分。
 
 ## 运行基线模型
 
@@ -61,3 +63,7 @@ $options = @('--worker-python', $worker, '--tasks', 'task1', '--models', '6.3ast
 每份[任务说明](task/task_description/)都列出了对应的研究、数据集网址、预测变量、目标变量和任务局限。各折数据的划分规则及与原论文结果的比较方法见[基线评测协议](evaluate_baseline/evaluation_protocol/protocol.md)。参考文献和重复观测记录见[任务元数据](evaluate_baseline/evaluation_protocol/task_evidence.json)。请查阅原始来源，了解署名要求和数据集复用条款。
 
 仓库包含测试集的真实标签，供本地评分使用。基于这些公开数据的实验可用于可复现的基准评测。独立盲测需要另行留出一批此前未使用的数据。
+
+## 许可证
+
+WWSimBench 的代码采用 [MIT 许可证](LICENSE)。第三方数据集沿用各自的使用条款。
